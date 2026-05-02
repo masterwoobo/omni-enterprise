@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omni Verification Report — 2026-05-02 18:19:20</title>
+<style>
+  :root {
+    --navy:#1F3A5F; --gold:#C9A961; --gold2:#E0C589;
+    --green:#2F7D4F; --red:#B5384A;
+    --bg:#F7F9FC; --card:#fff; --text:#1A2540; --text2:#475571; --border:#E2E8F0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{background:linear-gradient(135deg,#0E1A2E 0%,var(--navy) 100%);color:#fff;padding:48px 24px}
+  header .inner{max-width:1100px;margin:0 auto}
+  header .crest{font-size:11px;color:var(--gold2);letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+  header h1{font-size:36px;font-weight:300;letter-spacing:-1px}
+  header h1 b{font-weight:700;color:var(--gold2)}
+  .summary{max-width:1100px;margin:-32px auto 0;padding:0 24px;position:relative;z-index:5}
+  .summary-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 12px 30px rgba(31,58,95,.08)}
+  .summary-num{font-size:36px;font-weight:700;color:var(--navy);letter-spacing:-1px}
+  .summary-num.pass{color:var(--green)}
+  .summary-num.fail{color:var(--red)}
+  .summary-bd{color:var(--text2);font-size:14px}
+  .wrap{max-width:1100px;margin:24px auto 60px;padding:0 24px}
+  details.layer{background:#fff;border:1px solid var(--border);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  details.layer.fail{border-color:var(--red)}
+  details.layer summary{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:14px;font-weight:600;color:var(--navy);list-style:none;outline:none}
+  details.layer summary::-webkit-details-marker{display:none}
+  .badge{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;letter-spacing:.05em}
+  .badge.pass{background:#E3F4EA;color:var(--green)}
+  .badge.fail{background:#FBE5E8;color:var(--red)}
+  .lbl{flex:1}
+  .time{color:var(--text2);font-size:12px;font-weight:400}
+  details.layer .cmd{padding:6px 20px 0;font-size:12px;color:var(--text2)}
+  details.layer .cmd code{background:#F0F4F9;padding:2px 8px;border-radius:4px;font-family:Menlo,monospace}
+  details.layer pre{margin:12px 20px 16px;background:#0E1A2E;color:#D4DEEE;padding:16px;border-radius:8px;font-family:Menlo,Monaco,monospace;font-size:12.5px;overflow-x:auto;line-height:1.55}
+  details.layer pre.stderr{background:#3A1A1F;color:#FFB8C0}
+  .ftr{text-align:center;color:var(--text2);font-size:12px;margin-top:32px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="crest">VERIFICATION REPORT · 2026-05-02 18:19:20</div>
+    <h1>Omni 自动化测试 <b>PASS</b></h1>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="summary-card">
+    <div>
+      <div class="summary-num pass">PASS</div>
+      <div class="summary-bd">Generated 2026-05-02 18:19:20 · 3.81s total</div>
+    </div>
+    <div>
+      <div class="summary-num">11</div>
+      <div class="summary-bd">test layers · 11 passed</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L1 · smoke_v2.py (algorithm + source invariants)</span>
+            <span class="time">0.03s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/smoke_v2.py</code></div>
+          <pre class="stdout">  PASS  [BASIC] owner sees own private file
+  PASS  [BASIC] non-owner blocked from private
+  PASS  [BASIC] team-vis OK for team member
+  PASS  [BASIC] team-vis blocked for non-member
+  PASS  [BASIC] ws-vis OK for ws member
+  PASS  [BASIC] ws-vis blocked for non-ws-member
+  PASS  [ACL] explicit grant overrides ws boundary
+  PASS  [ACL] view ACL ≠ edit
+  PASS  [ACL] edit ACL grants edit
+  PASS  [ACL] comment ACL is not edit
+  PASS  [ADMIN] org admin sees everything in org
+  PASS  [ADMIN] owner sees everything in org
+  PASS  [ADMIN] admin can edit anything in org
+  PASS  [CROSS-ORG] admin CANNOT see other org&#x27;s file
+  PASS  [CROSS-ORG] owner CANNOT see other org&#x27;s file
+  PASS  [CROSS-ORG] member CANNOT see other org&#x27;s file even with ACL
+  PASS  [DELETED] soft-deleted invisible to owner
+  PASS  [DELETED] soft-deleted invisible to admin
+  PASS  [GUEST] guest with no membership sees nothing
+  PASS  [MULTI-WS] dan sees both Eng AND Sales files (ws-vis)
+  PASS  [MULTI-WS] dan still blocked from HR (not a member)
+  PASS  [WS-ADMIN] ws-admin can edit files in their ws
+  PASS  [WS-ADMIN] ws-admin CANNOT cross to another ws
+  PASS  [WS-ADMIN] only ws-admin (or org-admin) can set ws-wide visibility
+  PASS  [DEFENSIVE] None file returns False
+
+25/25 passed
+
+--- engine.py source-level invariants ---
+  PASS  filter pins org_id: needle=&#x27;File.org_id == ctx.org_id&#x27;
+  PASS  filter excludes deleted: needle=&#x27;File.deleted_at.is_(None)&#x27;
+  PASS  filter handles ws-vis: needle=&#x27;Visibility.WS&#x27;
+  PASS  filter handles team-vis: needle=&#x27;Visibility.TEAM&#x27;
+  PASS  filter handles owner: needle=&#x27;File.owner_id == ctx.user_id&#x27;
+  PASS  filter handles ACL exists: needle=&#x27;FileACL&#x27;
+  PASS  admin bypass: needle=&#x27;ctx.is_org_admin&#x27;
+7/7 engine.py invariants present
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L2 · run_real_engine.py (REAL engine via stubs)</span>
+            <span class="time">0.03s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/run_real_engine.py</code></div>
+          <pre class="stdout">  loaded: /sessions/great-serene-edison/mnt/outputs/omni/omni/permissions/engine.py
+  Visibility values: [&#x27;private&#x27;, &#x27;team&#x27;, &#x27;ws&#x27;]
+  Action count: 28
+
+  PASS  [BASIC] owner sees own private file
+  PASS  [BASIC] non-owner blocked from private
+  PASS  [BASIC] team-vis OK for team member
+  PASS  [BASIC] team-vis blocked for non-member
+  PASS  [BASIC] ws-vis OK for ws member
+  PASS  [BASIC] ws-vis blocked for non-ws-member
+  PASS  [ACL] explicit grant overrides ws boundary
+  PASS  [ACL] view ACL ≠ edit
+  PASS  [ACL] edit ACL grants edit
+  PASS  [ACL] comment ACL is not edit
+  PASS  [ADMIN] org admin sees everything in org
+  PASS  [ADMIN] owner sees everything in org
+  PASS  [ADMIN] admin can edit anything in org
+  PASS  [CROSS-ORG] admin CANNOT see other org&#x27;s file
+  PASS  [CROSS-ORG] owner CANNOT see other org&#x27;s file
+  PASS  [CROSS-ORG] member CANNOT see other-org file even with ACL
+  PASS  [DELETED] soft-deleted invisible to owner
+  PASS  [DELETED] soft-deleted invisible to admin
+  PASS  [GUEST] guest with no membership sees nothing
+  PASS  [MULTI-WS] dan sees both Eng AND Sales (ws-vis)
+  PASS  [MULTI-WS] dan still blocked from HR (not a member)
+  PASS  [WS-ADMIN] ws-admin can edit files in their ws
+  PASS  [WS-ADMIN] ws-admin CANNOT cross to another ws
+  PASS  [WS-ADMIN] only ws-admin (or org-admin) can set ws-wide visibility
+  PASS  [DEFENSIVE] None file returns False
+  PASS  [CHECK] FILE_DELETE on someone else&#x27;s file → PermissionDenied
+  PASS  [CHECK] FILE_DELETE on own file → OK
+  PASS  [CHECK] WS_CREATE without org-admin → denied
+  PASS  [CHECK] WS_CREATE with org-admin → OK
+  PASS  [CHECK] AUDIT_VIEW without org-admin → denied
+  PASS  [CHECK] AUDIT_VIEW with org-admin → OK
+  PASS  [CHECK] PROPOSAL_VOTE in HR by Eng-only member → denied
+  PASS  [CHECK] PROPOSAL_VOTE in own ws → OK
+
+33/33 passed against REAL engine.py
+
+--- visible_files_filter() returns a SQL expression ---
+  type: _Expr
+  admin filter type: _Expr
+  (real exec needs Postgres — see test_tenant_isolation.py)
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L3 · test_atlas_import_bundle.py (Atlas wire format)</span>
+            <span class="time">0.06s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_atlas_import_bundle.py</code></div>
+          <pre class="stdout">  PASS  [BUNDLE] tar.gz extraction works
+  PASS  [BUNDLE] dir input passes through
+  PASS  [MANIFEST] reads schema field
+  PASS  [MANIFEST] missing manifest raises
+  PASS  [JSONL] iter handles empty + malformed lines
+  PASS  [JSONL] missing file returns empty
+  PASS  [BLOB] resolves sha256 → file path
+  PASS  [BLOB] missing sha returns None
+  PASS  [INTEGRITY] file_count in manifest matches files.jsonl length
+
+9/9 bundle-format checks passed
+</pre>
+          <pre class='stderr'>skip malformed line in x.jsonl: Expecting value: line 1 column 1 (char 0)
+</pre>
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L4 · cross_tenant_fuzz.py (10000 file-engine attacks)</span>
+            <span class="time">0.08s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/cross_tenant_fuzz.py --runs 100 --pairs 100 --seed 42</code></div>
+          <pre class="stdout">========================================================================
+CROSS-TENANT FUZZ — seed=42, runs=100, pairs=100
+Real engine: /sessions/great-serene-edison/mnt/outputs/omni/omni/permissions/engine.py
+========================================================================
+
+Phase 1: Known attack vectors from threat-model.md
+  [PASS] I-1.a admin in A reading B&#x27;s file  expected=False  actual=False
+  [PASS] I-1.b owner in A reading B&#x27;s file  expected=False  actual=False
+  [PASS] I-1.c cross-org ACL  expected=False  actual=False
+  [PASS] I-2 ws-vis across ws (same org but different ws)  expected=False  actual=False
+  [PASS] DEL admin reading deleted file  expected=False  actual=False
+  [PASS] E-3 ws-admin in ws_a reading ws_b file (different ws)  expected=False  actual=False
+  [PASS] team-vis across teams  expected=False  actual=False
+  [PASS] GUEST no membership reading anything  expected=False  actual=False
+  [PASS] DEFENSIVE None file  expected=False  actual=False
+  [PASS] POSITIVE owner sees own private  expected=True  actual=True
+
+Phase 2: Random fuzz × 100 worlds × 100 pairs each
+  round   1: 100 pairs (cross=70 same=30) OK
+  round   6: 100 pairs (cross=55 same=45) OK
+  round  11: 100 pairs (cross=81 same=19) OK
+  round  16: 100 pairs (cross=43 same=57) OK
+  round  21: 100 pairs (cross=84 same=16) OK
+  round  26: 100 pairs (cross=49 same=51) OK
+  round  31: 100 pairs (cross=71 same=29) OK
+  round  36: 100 pairs (cross=54 same=46) OK
+  round  41: 100 pairs (cross=80 same=20) OK
+  round  46: 100 pairs (cross=77 same=23) OK
+  round  51: 100 pairs (cross=64 same=36) OK
+  round  56: 100 pairs (cross=82 same=18) OK
+  round  61: 100 pairs (cross=68 same=32) OK
+  round  66: 100 pairs (cross=54 same=46) OK
+  round  71: 100 pairs (cross=45 same=55) OK
+  round  76: 100 pairs (cross=82 same=18) OK
+  round  81: 100 pairs (cross=77 same=23) OK
+  round  86: 100 pairs (cross=73 same=27) OK
+  round  91: 100 pairs (cross=69 same=31) OK
+  round  96: 100 pairs (cross=70 same=30) OK
+
+========================================================================
+  Total pair checks:    10000
+    Cross-org attempts: 6685  (must all be denied)
+    Same-org attempts:  3315   (must match formal spec)
+  Known-attack cases:   10 (10 pass)
+  Violations:           0
+  OVERALL:              PASS
+========================================================================
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L5 · search_fuzz.py (20000 search-engine attacks)</span>
+            <span class="time">3.23s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/search_fuzz.py --worlds 200 --queries 100 --seed 99</code></div>
+          <pre class="stdout">========================================================================
+SEARCH FUZZ — seed=99, worlds=200, queries/world=100
+  Total query attempts: 20,000
+========================================================================
+  world   1: 100 queries, 136 chunks, 41 files  OK
+  world   6: 100 queries, 83 chunks, 24 files  OK
+  world  11: 100 queries, 112 chunks, 33 files  OK
+  world  16: 100 queries, 141 chunks, 41 files  OK
+  world  21: 100 queries, 47 chunks, 14 files  OK
+  world  26: 100 queries, 63 chunks, 18 files  OK
+  world  31: 100 queries, 117 chunks, 33 files  OK
+  world  36: 100 queries, 128 chunks, 37 files  OK
+  world  41: 100 queries, 52 chunks, 14 files  OK
+  world  46: 100 queries, 86 chunks, 25 files  OK
+  world  51: 100 queries, 98 chunks, 26 files  OK
+  world  56: 100 queries, 130 chunks, 37 files  OK
+  world  61: 100 queries, 39 chunks, 12 files  OK
+  world  66: 100 queries, 107 chunks, 29 files  OK
+  world  71: 100 queries, 105 chunks, 32 files  OK
+  world  76: 100 queries, 133 chunks, 38 files  OK
+  world  81: 100 queries, 65 chunks, 16 files  OK
+  world  86: 100 queries, 63 chunks, 16 files  OK
+  world  91: 100 queries, 107 chunks, 29 files  OK
+  world  96: 100 queries, 58 chunks, 17 files  OK
+  world 101: 100 queries, 135 chunks, 39 files  OK
+  world 106: 100 queries, 61 chunks, 17 files  OK
+  world 111: 100 queries, 56 chunks, 17 files  OK
+  world 116: 100 queries, 94 chunks, 26 files  OK
+  world 121: 100 queries, 89 chunks, 26 files  OK
+  world 126: 100 queries, 93 chunks, 28 files  OK
+  world 131: 100 queries, 114 chunks, 32 files  OK
+  world 136: 100 queries, 154 chunks, 41 files  OK
+  world 141: 100 queries, 103 chunks, 31 files  OK
+  world 146: 100 queries, 41 chunks, 13 files  OK
+  world 151: 100 queries, 90 chunks, 27 files  OK
+  world 156: 100 queries, 65 chunks, 21 files  OK
+  world 161: 100 queries, 70 chunks, 19 files  OK
+  world 166: 100 queries, 79 chunks, 24 files  OK
+  world 171: 100 queries, 126 chunks, 39 files  OK
+  world 176: 100 queries, 124 chunks, 41 files  OK
+  world 181: 100 queries, 98 chunks, 27 files  OK
+  world 186: 100 queries, 88 chunks, 26 files  OK
+  world 191: 100 queries, 73 chunks, 20 files  OK
+  world 196: 100 queries, 85 chunks, 24 files  OK
+
+========================================================================
+  Total search queries:        20,000
+  Adversarial queries:         9,967  (using victim&#x27;s exact text)
+  Total chunks across worlds:  18,763
+  Cross-org leaks:             0
+  Permission bypasses:         0
+  OVERALL:                     PASS
+========================================================================
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L6 · test_storage_local.py (REAL local storage)</span>
+            <span class="time">0.09s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_storage_local.py</code></div>
+          <pre class="stdout">  PASS  [BASIC] put + get round-trip
+  PASS  [BASIC] exists is True after put, False before
+  PASS  [BASIC] get on missing raises BlobNotFound
+  PASS  [DEDUP] re-put same sha → dedup_hit=True, no rewrite
+  PASS  [HASH] mismatch sha rejected, partial cleaned, blob NOT created
+  PASS  [HASH] uppercase sha normalized to lowercase
+  PASS  [INPUT] bad sha length raises
+  PASS  [DELETE] delete then get raises BlobNotFound
+  PASS  [DELETE] idempotent on absent blob
+  PASS  [RACE] 20 threads put same sha → 1 blob, all succeed
+  PASS  [STREAM] 10MB upload doesn&#x27;t materialize fully in memory
+  PASS  [STREAM] reading from a deterministic generator-backed stream works
+  PASS  [URL] presigned url has sha + exp + sig
+  PASS  [URL] presigned url for missing blob raises
+  PASS  [URL] verify_signed_url accepts valid + rejects expired/tampered
+  PASS  [URL] download_filename appended
+  PASS  [SAFETY] wipe_for_tests refuses non-test path
+
+17/17 local-storage tests passed
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L7 · test_llm.py (LLM provider + budget + cost)</span>
+            <span class="time">0.03s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_llm.py</code></div>
+          <pre class="stdout">  PASS  [STUB] determinism: same prompt → same response
+  PASS  [STUB] different prompts → different responses
+  PASS  [STUB] empty prompt raises LLMError
+  PASS  [STUB] cost &gt; 0 with non-trivial prompt
+  PASS  [STUB] set_failure injects error
+  PASS  [STUB] respects max_tokens cap
+  PASS  [BUDGET] no cap → check is no-op
+  PASS  [BUDGET] cap of $0 = blocked from start
+  PASS  [BUDGET] cap reached after charges
+  PASS  [BUDGET] integer micro-cents avoid float drift
+  PASS  [BUDGET] month rollover resets used
+  PASS  [BUDGET] charge across orgs isolated
+  PASS  [COST] record + total_for
+  PASS  [COST] org isolation
+  PASS  [COST] entries filterable by purpose
+  PASS  [ROUTE] default = stub when env not set
+  PASS  [ROUTE] explicit override
+  PASS  [ROUTE] unknown provider raises
+  PASS  [ROUTE] anthropic provider exists but blocks (Phase 1 placeholder)
+  PASS  [CALL] happy path: stub → cost recorded → budget charged
+  PASS  [CALL] budget exceeded → no provider call, no cost log entry
+  PASS  [CALL] cross-org budget isolation
+  PASS  [CALL] provider failure does NOT charge budget
+  PASS  [CALL] purpose attribution (search vs summary)
+
+24/24 LLM tests passed
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L8 · test_e2e_pipeline.py (full RAG + 200 fuzz queries)</span>
+            <span class="time">0.06s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_e2e_pipeline.py</code></div>
+          <pre class="stdout">  PASS  [E2E] full pipeline: ingest → search → rerank → answer
+  PASS  [E2E] cross-tenant: Org A asks → no Org B chunks in answer
+  PASS  [E2E] budget exceeded blocks rerank AND answer
+  PASS  [E2E] cost attribution: rerank + qa logged separately
+  PASS  [E2E] empty query returns &#x27;don&#x27;t have&#x27; without spending
+      ran 200 queries, examined 930 chunks-into-LLM, leaks=0
+  PASS  [E2E-FUZZ] 200 random world+query → no cross-org citations
+
+6/6 E2E tests passed
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L9 · test_qa_router.py (HTTP boundary + defense-in-depth)</span>
+            <span class="time">0.04s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_qa_router.py</code></div>
+          <pre class="stdout">  PASS  [ROUTE] empty query → 400
+  PASS  [ROUTE] member targeting workspace outside scope → 403
+  PASS  [ROUTE] org-admin can target any workspace in own org
+  PASS  [ROUTE] budget exceeded → 429
+  PASS  [ROUTE] happy path returns answer with org echo
+  PASS  [ROUTE] chunks_provider returning cross-org chunk → 500 + don&#x27;t leak
+
+6/6 qa_router tests passed
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">L10 · _verify_deliverables.py (HTML/MD/links/compile)</span>
+            <span class="time">0.16s</span>
+          </summary>
+          <div class="cmd"><code>/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/_verify_deliverables.py</code></div>
+          <pre class="stdout">========================================================================
+OMNI DELIVERABLES VERIFICATION
+========================================================================
+
+[MD  ]   omni-prd.md   (22,684 bytes)
+        struct: H1=7  H2=13  H3=21  words=2,399  code-pairs=12
+        links:  total=0  internal=0  broken=0
+
+[MD  ]   omni-migration.md   (14,891 bytes)
+        struct: H1=20  H2=11  H3=19  words=1,429  code-pairs=12
+        links:  total=0  internal=0  broken=0
+
+[HTML]   omni-trust-center.html   (35,629 bytes)
+        parse: tags=  479  errors=0  status=OK
+        links:  total=6  internal=0  broken=0
+
+[HTML]   omni-pitch.html   (26,849 bytes)
+        parse: tags=  335  errors=0  status=OK
+        links:  total=3  internal=2  broken=0
+
+[HTML]   omni-index.html   (19,105 bytes)
+        parse: tags=  249  errors=0  status=OK
+        links:  total=11  internal=11  broken=0
+
+[MD  ]   omni-phase2-plan.md   (14,003 bytes)
+        struct: H1=1  H2=10  H3=8  words=1,940  code-pairs=1
+        links:  total=0  internal=0  broken=0
+
+[HTML]   omni-er-diagram.html   (25,074 bytes)
+        parse: tags=  299  errors=0  status=OK
+        links:  total=0  internal=0  broken=0
+
+[HTML]   omni-exec-summary.html   (14,157 bytes)
+        parse: tags=  148  errors=0  status=OK
+        links:  total=1  internal=1  broken=0
+
+[MD  ]   omni-sprint1-tickets.md   (12,923 bytes)
+        struct: H1=1  H2=14  H3=34  words=1,812  code-pairs=4
+        links:  total=0  internal=0  broken=0
+
+[MD  ]   omni-threat-model.md   (13,623 bytes)
+        struct: H1=1  H2=10  H3=20  words=1,433  code-pairs=2
+        links:  total=1  internal=0  broken=0
+
+[MD  ]   omni-attack-tree.md   (9,341 bytes)
+        struct: H1=1  H2=8  H3=7  words=873  code-pairs=11
+        links:  total=0  internal=0  broken=0
+
+[MD  ]   omni/README.md   (3,981 bytes)
+        struct: H1=6  H2=3  H3=0  words=543  code-pairs=2
+        links:  total=0  internal=0  broken=0
+
+========================================================================
+CODE SKELETON (omni/) sanity
+========================================================================
+  python files: 63
+  total lines:  8,795
+  compile:      63/63 OK
+
+========================================================================
+OVERALL: PASS
+========================================================================
+</pre>
+          
+        </details>
+        <details class="layer pass" >
+          <summary>
+            <span class="badge pass">PASS</span>
+            <span class="lbl">Structural checks</span>
+            <span class="time">0.00s</span>
+          </summary>
+          <div class="cmd"><code>(in-process)</code></div>
+          <pre class="stdout">  python files                                     63   PASS
+  total lines                                      8795   PASS
+  required files                                   20/20   PASS
+  engine invariants                                7/7   PASS
+  search invariants                                5/5   PASS
+  permissions exports visible_files_filter         yes   PASS</pre>
+          
+        </details>
+</div>
+
+<div class="ftr">
+  Generated by <code>verify_all.py</code> · expand any layer to see full output
+</div>
+
+</body>
+</html>

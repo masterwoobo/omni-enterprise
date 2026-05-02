@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Omni Trust Center | 安全 · 隐私 · 合规</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --navy:#1F3A5F; --navy-2:#2B4F7E; --navy-3:#3A6BA5;
+    --gold:#C9A961; --gold-2:#E0C589;
+    --bg:#F7F9FC; --card:#FFFFFF;
+    --text:#1A2540; --text-2:#475571; --text-3:#7889A3;
+    --border:#E2E8F0; --green:#2F7D4F; --red:#B5384A; --amber:#C18A28;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;color:var(--text);background:var(--bg);line-height:1.65}
+  /* hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);color:#fff;padding:80px 24px 100px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(201,169,97,0.18) 0%,transparent 50%);pointer-events:none}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .hero .crest{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:0.18em;color:var(--gold-2);text-transform:uppercase;margin-bottom:24px}
+  .hero .crest-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}
+  .hero h1{font-size:52px;font-weight:300;letter-spacing:-1px;margin-bottom:18px}
+  .hero h1 b{font-weight:600;color:var(--gold-2)}
+  .hero p{font-size:19px;max-width:780px;color:#D4DEEE;line-height:1.7}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;max-width:920px}
+  .stat{background:rgba(255,255,255,0.06);border:1px solid rgba(201,169,97,0.25);border-radius:8px;padding:20px}
+  .stat-num{font-size:32px;font-weight:600;color:var(--gold-2);margin-bottom:4px}
+  .stat-lbl{font-size:13px;color:#B8C5DC;letter-spacing:0.05em}
+  /* nav */
+  .nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;gap:6px;overflow-x:auto}
+  .nav a{padding:16px 14px;color:var(--text-2);text-decoration:none;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap;transition:.15s}
+  .nav a:hover{color:var(--navy)}
+  .nav a.active{color:var(--navy);border-color:var(--gold)}
+  /* layout */
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 24px 80px}
+  section{margin-bottom:64px;scroll-margin-top:80px}
+  h2{font-size:28px;color:var(--navy);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:4px;height:26px;background:var(--gold);border-radius:2px}
+  .section-sub{color:var(--text-2);font-size:15px;margin-bottom:28px;max-width:780px}
+  h3{font-size:18px;color:var(--navy);font-weight:600;margin:24px 0 12px}
+  /* card */
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:28px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+  .card+.card{margin-top:16px}
+  /* grid */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:780px){.grid-2,.grid-3{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr 1fr}.hero h1{font-size:36px}}
+  /* compliance badges */
+  .cert-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:24px;text-align:center;transition:.2s}
+  .cert-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,58,95,0.08);border-color:var(--gold)}
+  .cert-icon{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);display:flex;align-items:center;justify-content:center;color:var(--gold-2);font-size:28px;font-weight:600}
+  .cert-name{font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px}
+  .cert-status{font-size:12px;color:var(--text-3)}
+  .cert-status .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-weight:500;font-size:11px;letter-spacing:0.03em}
+  .pill.live{background:#E3F4EA;color:var(--green)}
+  .pill.pend{background:#FCF1DA;color:var(--amber)}
+  .pill.plan{background:#EEF1F7;color:var(--text-3)}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+  th{text-align:left;padding:12px 16px;background:#F0F4F9;color:var(--navy);font-weight:600;font-size:13px;letter-spacing:0.03em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+  td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text-2)}
+  tr:last-child td{border-bottom:none}
+  td.k{font-weight:600;color:var(--navy);width:30%}
+  /* control matrix */
+  .ctrl{background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+  .ctrl-icon{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--navy),var(--navy-3));color:var(--gold-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600}
+  .ctrl-body{flex:1}
+  .ctrl-title{font-weight:600;color:var(--navy);margin-bottom:4px;font-size:15px}
+  .ctrl-desc{color:var(--text-2);font-size:13.5px}
+  /* timeline */
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--gold)}
+  .tl-item{position:relative;margin-bottom:18px}
+  .tl-item::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+  .tl-date{font-size:12px;color:var(--text-3);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2px}
+  .tl-title{font-weight:600;color:var(--navy);margin-bottom:2px}
+  .tl-body{font-size:13.5px;color:var(--text-2)}
+  /* data flow diagram */
+  .flow{background:#fff;border:1px solid var(--border);border-radius:10px;padding:24px;overflow-x:auto}
+  /* sub-processor list */
+  .sp-row{display:flex;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);background:#fff}
+  .sp-row:first-child{border-radius:8px 8px 0 0;border-top:1px solid var(--border)}
+  .sp-row:last-child{border-radius:0 0 8px 8px}
+  .sp-row strong{color:var(--navy)}
+  .sp-row span{color:var(--text-3);font-size:13px}
+  /* incident */
+  .inc{background:#fff;border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:12px;border-left:4px solid var(--green)}
+  .inc.amber{border-left-color:var(--amber)}
+  .inc.red{border-left-color:var(--red)}
+  .inc-head{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+  .inc-head .sev{font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+  .inc.green .sev{color:var(--green)}
+  .inc.amber .sev{color:var(--amber)}
+  .inc.red .sev{color:var(--red)}
+  /* footer */
+  footer{background:var(--navy);color:#B8C5DC;padding:48px 24px;text-align:center}
+  footer h4{color:var(--gold-2);margin-bottom:8px;font-weight:500}
+  footer a{color:var(--gold-2);text-decoration:none}
+  /* misc */
+  .promise{background:linear-gradient(135deg,#FBF8EE 0%,#FFF5DC 100%);border-left:4px solid var(--gold);padding:20px 24px;margin-bottom:18px;border-radius:0 8px 8px 0}
+  .promise b{color:var(--navy)}
+  ul.simple{list-style:none;padding-left:0}
+  ul.simple li{padding:8px 0 8px 28px;position:relative;color:var(--text-2);font-size:14.5px;border-bottom:1px solid var(--border)}
+  ul.simple li:last-child{border-bottom:none}
+  ul.simple li::before{content:"";position:absolute;left:8px;top:14px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+  .download-strip{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .download-strip strong{color:var(--navy)}
+  .download-strip .meta{color:var(--text-3);font-size:13px}
+  .btn{background:var(--navy);color:#fff;border:none;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--navy-2)}
+  .btn.ghost{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+  .legal{color:var(--text-3);font-size:12px;line-height:1.6;margin-top:12px}
+  .kbd{font-family:Menlo,monospace;background:#F0F4F9;padding:1px 6px;border-radius:4px;font-size:12.5px;color:var(--navy)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="crest"><span class="crest-dot"></span> Omni Trust Center · v2026.04</div>
+    <h1>Trust is <b>auditable</b>,<br>not promised.</h1>
+    <p>Omni 把组织最敏感的知识托付给我们。我们用透明的安全姿态、可下载的合规报告、以及实时的状态页回应这份信任。</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">99.95%</div><div class="stat-lbl">SLA UPTIME</div></div>
+      <div class="stat"><div class="stat-num">&lt; 4h</div><div class="stat-lbl">RTO</div></div>
+      <div class="stat"><div class="stat-num">&lt; 1h</div><div class="stat-lbl">RPO</div></div>
+      <div class="stat"><div class="stat-num">365d</div><div class="stat-lbl">AUDIT RETENTION</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#promise" class="active">五条承诺</a>
+    <a href="#certifications">合规证书</a>
+    <a href="#controls">控制矩阵</a>
+    <a href="#data-flow">数据流</a>
+    <a href="#sub-processors">子处理者</a>
+    <a href="#access">数据访问</a>
+    <a href="#incidents">事故历史</a>
+    <a href="#reports">下载</a>
+    <a href="#vuln">漏洞披露</a>
+    <a href="#contact">联系</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1. PROMISES ============ -->
+<section id="promise">
+  <h2>1. 五条承诺</h2>
+  <p class="section-sub">这些不是营销语，是写进 MSA 与 DPA 的合同条款。违反任意一条，客户可主张赔偿并即时终止。</p>
+
+  <div class="promise"><b>1. 你的数据不会用于训练我们的模型。</b><br>不混入预训练，不混入微调，不混入评测集。LLM Provider 抽象层默认禁用 vendor 端日志/学习选项。</div>
+  <div class="promise"><b>2. 你的数据存哪由你决定。</b><br>三 Region 可选（US-East / EU-Frankfurt / APAC-Tokyo），数据驻留锁定后不可静默迁移。</div>
+  <div class="promise"><b>3. 你随时能拿回完整数据。</b><br>30 天内导出，包括原始文件、向量、标签、审计日志、决策日志，格式开放可解析。</div>
+  <div class="promise"><b>4. 任何对你数据的访问都有迹可循。</b><br>包含我方工程师的紧急访问，必须有客户批准 + 双人签字 + 全过程录屏，30 天内提供给你审阅。</div>
+  <div class="promise"><b>5. 任何破坏性事件 24 小时内通知。</b><br>不论"是否影响到你"，所有 Sev1/Sev2 事件均向受影响 Org 主动披露 + 后续 14 天内 root-cause 报告。</div>
+</section>
+
+<!-- ============ 2. CERTIFICATIONS ============ -->
+<section id="certifications">
+  <h2>2. 合规证书与状态</h2>
+  <p class="section-sub">独立审计机构出具的客观证据。点击下载报告需登录企业版账号。</p>
+
+  <div class="grid-3">
+    <div class="cert-card">
+      <div class="cert-icon">SOC</div>
+      <div class="cert-name">SOC 2 Type II</div>
+      <div class="cert-status"><span class="pill live">LIVE</span> &nbsp;Refreshed 2026-Q1</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">ISO</div>
+      <div class="cert-name">ISO 27001 : 2022</div>
+      <div class="cert-status"><span class="pill live">LIVE</span> &nbsp;Cert valid → 2027-09</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">G</div>
+      <div class="cert-name">GDPR + UK GDPR</div>
+      <div class="cert-status"><span class="pill live">COMPLIANT</span> &nbsp;DPA available</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">CCP</div>
+      <div class="cert-name">CCPA / CPRA</div>
+      <div class="cert-status"><span class="pill live">COMPLIANT</span> &nbsp;</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">HIP</div>
+      <div class="cert-name">HIPAA BAA</div>
+      <div class="cert-status"><span class="pill pend">ON REQUEST</span> &nbsp;Enterprise tier</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">ISO</div>
+      <div class="cert-name">ISO 27017 / 27018</div>
+      <div class="cert-status"><span class="pill plan">2026 Q4</span> &nbsp;Audit scheduled</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CONTROLS ============ -->
+<section id="controls">
+  <h2>3. 控制矩阵</h2>
+  <p class="section-sub">CIA + 治理 + 业务连续性 五维控制点摘要。完整的 SOC 2 控制清单见可下载报告。</p>
+
+  <h3>访问控制（Identity）</h3>
+  <div class="grid-2">
+    <div class="ctrl"><div class="ctrl-icon">A1</div><div class="ctrl-body"><div class="ctrl-title">SSO 强制启用</div><div class="ctrl-desc">企业版默认要求 SAML 2.0 / OIDC，密码登录通道可关闭。支持 Okta、Azure AD、Google、飞书、钉钉。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">A2</div><div class="ctrl-body"><div class="ctrl-title">SCIM 自动 Provisioning</div><div class="ctrl-desc">SCIM 2.0 端点联动 IdP，员工入职/离职/转岗在 ≤ 5 分钟内同步生效。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">A3</div><div class="ctrl-body"><div class="ctrl-title">最小权限默认</div><div class="ctrl-desc">新建文件默认 visibility=private；新成员仅获得 Member 角色；任何升权必须经管理员审批 + 入审计。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">A4</div><div class="ctrl-body"><div class="ctrl-title">MFA 强制（管理员）</div><div class="ctrl-desc">所有 OrgAdmin / WSAdmin 账号必须启用 TOTP / WebAuthn，绑定丢失走带外验证流程。</div></div></div>
+  </div>
+
+  <h3>静态加密 / 传输加密</h3>
+  <div class="grid-2">
+    <div class="ctrl"><div class="ctrl-icon">E1</div><div class="ctrl-body"><div class="ctrl-title">AES-256-GCM 静态加密</div><div class="ctrl-desc">数据库、对象存储、索引、备份全链路加密。密钥托管 AWS KMS / Azure Key Vault，支持 BYOK（Enterprise）。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">E2</div><div class="ctrl-body"><div class="ctrl-title">TLS 1.3 强制</div><div class="ctrl-desc">公网入口仅接受 TLS 1.3，HSTS 一年 + preload，证书 90 天轮换。内部服务 mTLS。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">E3</div><div class="ctrl-body"><div class="ctrl-title">租户级密钥隔离</div><div class="ctrl-desc">每个 Org 拥有独立的 DEK（Data Encryption Key），即使存储层被入侵也无法跨 Org 解密。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">E4</div><div class="ctrl-body"><div class="ctrl-title">备份加密 + 异地</div><div class="ctrl-desc">每日全量备份，加密同上；异 Region 镜像，保留 30 天，可指定 90 天延长。</div></div></div>
+  </div>
+
+  <h3>检测与响应</h3>
+  <div class="grid-2">
+    <div class="ctrl"><div class="ctrl-icon">D1</div><div class="ctrl-body"><div class="ctrl-title">7×24 SOC 监控</div><div class="ctrl-desc">SIEM（Datadog Security）+ EDR（CrowdStrike）+ on-call 工程师轮班，Sev1 响应 SLA &lt; 15 分钟。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">D2</div><div class="ctrl-body"><div class="ctrl-title">异常行为基线</div><div class="ctrl-desc">每用户检索/下载/导出节奏建模，3σ 偏离触发告警；管理员越权批量操作必须二次确认。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">D3</div><div class="ctrl-body"><div class="ctrl-title">渗透测试</div><div class="ctrl-desc">每年 2 次外部渗透 + 每季度 1 次内部红队；高危发现 7 天内修复，中危 30 天内。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">D4</div><div class="ctrl-body"><div class="ctrl-title">SDLC 安全</div><div class="ctrl-desc">每次合并触发 SAST + SCA + 容器扫描；生产部署需 2 人审核 + 自动化 CI 通过。</div></div></div>
+  </div>
+
+  <h3>治理与可审计性</h3>
+  <div class="grid-2">
+    <div class="ctrl"><div class="ctrl-icon">G1</div><div class="ctrl-body"><div class="ctrl-title">完整审计日志</div><div class="ctrl-desc">每个写操作 + 敏感读操作（导出、原文件下载）入 audit_log，append-only，租户隔离。默认保留 365 天，金融可配 2555 天。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">G2</div><div class="ctrl-body"><div class="ctrl-title">可下载审计</div><div class="ctrl-desc">客户管理员可随时下载本 Org 的审计日志（JSON / CSV），无需经我们。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">G3</div><div class="ctrl-body"><div class="ctrl-title">DSAR 自助</div><div class="ctrl-desc">数据主体请求（导出/删除/更正）可在 Org Admin 后台一键发起，标准 DSAR 30 天内完成。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">G4</div><div class="ctrl-body"><div class="ctrl-title">变更通知</div><div class="ctrl-desc">DPA / 子处理者 / 数据驻留 / 重大功能变更 30 天前书面预告，客户有反对窗口。</div></div></div>
+  </div>
+
+  <h3>业务连续性</h3>
+  <div class="grid-2">
+    <div class="ctrl"><div class="ctrl-icon">B1</div><div class="ctrl-body"><div class="ctrl-title">多 AZ 高可用</div><div class="ctrl-desc">API、Worker、数据库均跨可用区部署。单 AZ 故障 RTO &lt; 4 小时。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">B2</div><div class="ctrl-body"><div class="ctrl-title">DR 演练</div><div class="ctrl-desc">每季度跨 Region 灾难演练，验证 RPO &lt; 1h，演练记录附在年度 SOC2 报告。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">B3</div><div class="ctrl-body"><div class="ctrl-title">数据可逆</div><div class="ctrl-desc">合同终止后 30 天内提供完整数据导出，60 天后从所有系统（含备份）证书化删除。</div></div></div>
+    <div class="ctrl"><div class="ctrl-icon">B4</div><div class="ctrl-body"><div class="ctrl-title">供应商连续性</div><div class="ctrl-desc">关键依赖（LLM / Storage / Auth）均有 Provider 抽象层，可在 ≤ 30 天内切换备用方。</div></div></div>
+  </div>
+</section>
+
+<!-- ============ 4. DATA FLOW ============ -->
+<section id="data-flow">
+  <h2>4. 数据流图</h2>
+  <p class="section-sub">从一份文件被上传到出现在搜索结果，沿途经过的每一个节点。</p>
+
+  <div class="flow">
+    <svg viewBox="0 0 1000 540" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1F3A5F"/><stop offset="1" stop-color="#3A6BA5"/>
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#C9A961"/><stop offset="1" stop-color="#E0C589"/>
+        </linearGradient>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#7889A3"/>
+        </marker>
+      </defs>
+
+      <!-- title row -->
+      <text x="60" y="32" font-size="14" fill="#7889A3" letter-spacing="2">USER</text>
+      <text x="280" y="32" font-size="14" fill="#7889A3" letter-spacing="2">EDGE</text>
+      <text x="500" y="32" font-size="14" fill="#7889A3" letter-spacing="2">PROCESSING</text>
+      <text x="780" y="32" font-size="14" fill="#7889A3" letter-spacing="2">STORAGE / EGRESS</text>
+
+      <!-- 1. user -->
+      <rect x="40" y="55" width="180" height="80" rx="10" fill="url(#navyGrad)"/>
+      <text x="130" y="90" text-anchor="middle" fill="#fff" font-size="15" font-weight="600">Authenticated User</text>
+      <text x="130" y="112" text-anchor="middle" fill="#D4DEEE" font-size="12">SSO + Org Context</text>
+
+      <!-- arrow -->
+      <line x1="220" y1="95" x2="270" y2="95" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- 2. edge -->
+      <rect x="270" y="55" width="180" height="80" rx="10" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+      <text x="360" y="86" text-anchor="middle" fill="#1F3A5F" font-size="14" font-weight="600">API Gateway</text>
+      <text x="360" y="106" text-anchor="middle" fill="#475571" font-size="11">TLS 1.3 · WAF · Rate Limit</text>
+      <text x="360" y="122" text-anchor="middle" fill="#475571" font-size="11">Tenant Resolver</text>
+
+      <line x1="450" y1="95" x2="500" y2="95" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- 3. permission engine -->
+      <rect x="500" y="55" width="200" height="80" rx="10" fill="url(#goldGrad)"/>
+      <text x="600" y="86" text-anchor="middle" fill="#1F3A5F" font-size="14" font-weight="700">Permission Engine</text>
+      <text x="600" y="106" text-anchor="middle" fill="#1F3A5F" font-size="11">RBAC + Tenant Scoping</text>
+      <text x="600" y="122" text-anchor="middle" fill="#1F3A5F" font-size="11">Visibility / ACL Resolver</text>
+
+      <!-- 4. processing branches -->
+      <line x1="700" y1="95" x2="750" y2="95" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+      <rect x="750" y="55" width="220" height="80" rx="10" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+      <text x="860" y="86" text-anchor="middle" fill="#1F3A5F" font-size="14" font-weight="600">Decision: Read or Write</text>
+      <text x="860" y="106" text-anchor="middle" fill="#475571" font-size="11">Allow · Deny · Audit</text>
+
+      <!-- ingest pipeline -->
+      <rect x="60" y="190" width="190" height="56" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+      <text x="155" y="212" text-anchor="middle" fill="#1F3A5F" font-size="13" font-weight="600">Ingest Worker</text>
+      <text x="155" y="230" text-anchor="middle" fill="#475571" font-size="11">Format detect · Extract · Chunk</text>
+
+      <line x1="155" y1="155" x2="155" y2="190" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+
+      <rect x="290" y="190" width="200" height="56" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+      <text x="390" y="212" text-anchor="middle" fill="#1F3A5F" font-size="13" font-weight="600">LLM Provider</text>
+      <text x="390" y="230" text-anchor="middle" fill="#475571" font-size="11">Anthropic / Azure / Bedrock</text>
+      <line x1="250" y1="218" x2="290" y2="218" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+
+      <text x="390" y="263" text-anchor="middle" fill="#B5384A" font-size="10" font-weight="600">⚠ vendor-side training opt-out</text>
+
+      <rect x="530" y="190" width="200" height="56" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+      <text x="630" y="212" text-anchor="middle" fill="#1F3A5F" font-size="13" font-weight="600">Vector Index</text>
+      <text x="630" y="230" text-anchor="middle" fill="#475571" font-size="11">pgvector · 租户分区</text>
+      <line x1="490" y1="218" x2="530" y2="218" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+
+      <rect x="770" y="190" width="200" height="56" rx="8" fill="#fff" stroke="#1F3A5F" stroke-width="2"/>
+      <text x="870" y="212" text-anchor="middle" fill="#1F3A5F" font-size="13" font-weight="600">Object Storage</text>
+      <text x="870" y="230" text-anchor="middle" fill="#475571" font-size="11">S3 KMS-encrypted</text>
+      <line x1="730" y1="218" x2="770" y2="218" stroke="#7889A3" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- audit row -->
+      <rect x="60" y="320" width="910" height="80" rx="10" fill="#1F3A5F"/>
+      <text x="515" y="350" text-anchor="middle" fill="#E0C589" font-size="16" font-weight="600">Audit Log (append-only · per Org)</text>
+      <text x="515" y="372" text-anchor="middle" fill="#D4DEEE" font-size="12">每个写操作 + 敏感读 · 含主体/时间/IP/操作类型/资源 ID/结果 · 不可改不可删</text>
+      <text x="515" y="390" text-anchor="middle" fill="#B8C5DC" font-size="11">客户随时下载 · SOC2 ISO27001 GDPR 共用</text>
+
+      <line x1="155" y1="246" x2="155" y2="320" stroke="#7889A3" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <line x1="390" y1="246" x2="390" y2="320" stroke="#7889A3" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <line x1="630" y1="246" x2="630" y2="320" stroke="#7889A3" stroke-width="1.5" stroke-dasharray="3,3"/>
+      <line x1="870" y1="246" x2="870" y2="320" stroke="#7889A3" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+      <!-- regional anchor -->
+      <rect x="60" y="430" width="910" height="80" rx="10" fill="#FBF8EE" stroke="#C9A961" stroke-width="2"/>
+      <text x="515" y="460" text-anchor="middle" fill="#1F3A5F" font-size="15" font-weight="600">Region Lock — 数据驻留锁定后不可静默迁移</text>
+      <text x="515" y="482" text-anchor="middle" fill="#475571" font-size="12">US-East · EU-Frankfurt · APAC-Tokyo · 中国大陆（Phase 4 评估中）</text>
+      <text x="515" y="500" text-anchor="middle" fill="#7889A3" font-size="11">所有上方组件均部署在客户选定 Region 内，跨境调用走客户审批的子处理者列表</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 5. SUB-PROCESSORS ============ -->
+<section id="sub-processors">
+  <h2>5. 子处理者清单</h2>
+  <p class="section-sub">所有可能接触客户数据的第三方。变更前 30 天书面预告，客户有反对窗口。</p>
+
+  <div>
+    <div class="sp-row"><div><strong>Anthropic</strong> &nbsp;&nbsp;<span>LLM 推理（默认）</span></div><span>US · 训练 opt-out 已强制</span></div>
+    <div class="sp-row"><div><strong>AWS</strong> &nbsp;&nbsp;<span>EC2 / RDS / S3 / KMS</span></div><span>US-East-1 · EU-Frankfurt · APAC-Tokyo</span></div>
+    <div class="sp-row"><div><strong>Cloudflare</strong> &nbsp;&nbsp;<span>CDN / WAF / DDoS</span></div><span>Global edge · TLS 终止</span></div>
+    <div class="sp-row"><div><strong>Datadog</strong> &nbsp;&nbsp;<span>可观测性 / SIEM</span></div><span>US-East-1 · 不含原文件内容</span></div>
+    <div class="sp-row"><div><strong>Stripe</strong> &nbsp;&nbsp;<span>账单与支付</span></div><span>US · 仅账单元数据</span></div>
+    <div class="sp-row"><div><strong>Sentry</strong> &nbsp;&nbsp;<span>错误监控</span></div><span>US · PII 自动脱敏</span></div>
+    <div class="sp-row"><div><strong>SendGrid</strong> &nbsp;&nbsp;<span>系统邮件</span></div><span>US · 仅通知类邮件</span></div>
+    <div class="sp-row"><div><strong>OpenAI / Azure OpenAI</strong> &nbsp;&nbsp;<span>可选 LLM Provider</span></div><span>仅在客户启用时</span></div>
+  </div>
+
+  <p class="legal">订阅子处理者变更通知：在 Org Admin 设置中开启 "Sub-processor change emails"。</p>
+</section>
+
+<!-- ============ 6. ACCESS ============ -->
+<section id="access">
+  <h2>6. 谁能看你的数据？</h2>
+  <p class="section-sub">现实地谈这件事 —— 哪些角色，在什么条件下，能访问什么。</p>
+
+  <table>
+    <tr><th>角色</th><th>能看到什么</th><th>条件</th><th>留痕</th></tr>
+    <tr><td class="k">Org 内成员</td><td>visibility / ACL 允许的部分</td><td>有效会话 + 权限解析</td><td>读操作不入审计（性能考虑），但敏感读（导出/下载原文件）入</td></tr>
+    <tr><td class="k">Org Admin</td><td>所有元数据 + 显式 ACL 允许的内容</td><td>MFA + Org 范围限制</td><td>所有操作入审计</td></tr>
+    <tr><td class="k">我们的客户成功（CSM）</td><td>不接触内容；仅看用量/账单</td><td>NDA + 培训 + 仅元数据</td><td>访问元数据入内部日志</td></tr>
+    <tr><td class="k">我们的工程师（日常）</td><td>看不到任何客户数据</td><td>生产环境与员工网络隔离</td><td>—</td></tr>
+    <tr><td class="k">我们的工程师（紧急访问）</td><td>必要范围数据，时间盒最大 4h</td><td>客户工单批准 + 双人签字 + 录屏</td><td>客户可索取录屏，30 天内交付</td></tr>
+    <tr><td class="k">执法机构</td><td>仅响应有效法律程序</td><td>送达地为 AWS / 我方注册地</td><td>除法律禁止披露外，提前通知客户</td></tr>
+    <tr><td class="k">LLM Provider</td><td>当次推理需要的 prompt 内容</td><td>vendor 训练 opt-out 强制启用</td><td>每次 LLM 调用入 llm_calls，可下载</td></tr>
+  </table>
+
+  <p class="legal">注：执法请求统计透明度报告每年发布一次（首份计划 2026-Q4）。</p>
+</section>
+
+<!-- ============ 7. INCIDENTS ============ -->
+<section id="incidents">
+  <h2>7. 事故历史</h2>
+  <p class="section-sub">所有 Sev1 / Sev2 事件。我们公开 12 个月以内的全部事件，含 root cause 与修复措施。</p>
+
+  <div class="inc green">
+    <div class="inc-head"><div><strong>2026-03-12</strong> · API 部分 timeout（亚太）</div><span class="sev">SEV-2 · RESOLVED</span></div>
+    <div>影响：APAC region 14 分钟内 5xx 比例升至 8%。原因：上游 LLM Provider 区域故障。修复：自动 failover 到备用 provider，加入 circuit-breaker 默认配置。客户无数据丢失，账单已自动 rebate。</div>
+  </div>
+  <div class="inc green">
+    <div class="inc-head"><div><strong>2026-01-30</strong> · SCIM 同步延迟</div><span class="sev">SEV-2 · RESOLVED</span></div>
+    <div>影响：3 个客户的 SCIM 同步延迟 22 分钟（正常 &lt; 5 分钟），离职流未受影响。原因：队列 backpressure 配置不当。修复：扩容 + 监控阈值调整。</div>
+  </div>
+  <div class="inc green">
+    <div class="inc-head"><div><strong>2025-11-04</strong> · 备份验证失败一次</div><span class="sev">SEV-2 · RESOLVED</span></div>
+    <div>影响：单日全量备份对一个 Region 校验失败，未影响主路径。修复：当晚重建备份并通过校验，增加 cross-AZ 第二份备份验证。</div>
+  </div>
+  <div class="inc green">
+    <div class="inc-head"><div><strong>2025-08-15</strong> · 漏洞披露处置</div><span class="sev">SEV-3 · DISCLOSED</span></div>
+    <div>外部研究员通过漏洞披露计划报告了一个 ACL 解析边界条件 bug。未发现被利用。72 小时内修复，研究员获 $5,000 赏金，详情见 CVE-OMNI-2025-001。</div>
+  </div>
+
+  <p class="legal">实时状态页：<a href="https://status.omni.example" style="color:var(--navy)">status.omni.example</a> · 历史事件 RSS: <span class="kbd">/events.rss</span></p>
+</section>
+
+<!-- ============ 8. REPORTS ============ -->
+<section id="reports">
+  <h2>8. 文档 / 报告下载</h2>
+  <p class="section-sub">部分文档需 NDA 后访问，请用企业邮箱登录后下载。</p>
+
+  <div class="download-strip">
+    <div><strong>SOC 2 Type II Report</strong> · <span class="meta">Period: 2025-04 → 2026-03 · 158 pages · NDA required</span></div>
+    <a class="btn" href="#">下载 PDF</a>
+  </div>
+  <div class="download-strip">
+    <div><strong>ISO 27001 Certificate</strong> · <span class="meta">Issued by BSI · Valid till 2027-09</span></div>
+    <a class="btn ghost" href="#">查看证书</a>
+  </div>
+  <div class="download-strip">
+    <div><strong>Pen Test Summary</strong> · <span class="meta">2026-Q1 · External · Findings + Remediation</span></div>
+    <a class="btn" href="#">下载 PDF</a>
+  </div>
+  <div class="download-strip">
+    <div><strong>Data Processing Agreement (DPA)</strong> · <span class="meta">Standard + SCCs · 28 pages</span></div>
+    <a class="btn ghost" href="#">查看 DOCX</a>
+  </div>
+  <div class="download-strip">
+    <div><strong>Security Whitepaper</strong> · <span class="meta">Architecture · Threat Model · Controls</span></div>
+    <a class="btn ghost" href="#">查看 PDF</a>
+  </div>
+  <div class="download-strip">
+    <div><strong>Vendor Security Questionnaire</strong> · <span class="meta">CAIQ + SIG Lite 已预填</span></div>
+    <a class="btn ghost" href="#">下载 XLSX</a>
+  </div>
+  <div class="download-strip">
+    <div><strong>Sub-processor List (latest)</strong> · <span class="meta">PDF / RSS 更新订阅</span></div>
+    <a class="btn ghost" href="#">查看</a>
+  </div>
+</section>
+
+<!-- ============ 9. VULN ============ -->
+<section id="vuln">
+  <h2>9. 漏洞披露计划</h2>
+  <p class="section-sub">我们欢迎独立研究员的检验。规则简单透明。</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">范围</h3>
+    <ul class="simple">
+      <li><span class="kbd">*.omni.example</span> 域下生产服务</li>
+      <li>官方移动端 / 桌面端 / 浏览器扩展</li>
+      <li>开源代码仓库</li>
+    </ul>
+
+    <h3>非范围</h3>
+    <ul class="simple">
+      <li>对客户数据的实际利用（请用我们的测试账号）</li>
+      <li>社工 / 物理攻击 / DoS</li>
+      <li>已知漏洞的简单复述（请提供 PoC）</li>
+    </ul>
+
+    <h3>响应承诺</h3>
+    <ul class="simple">
+      <li>72 小时内首次回复</li>
+      <li>30 天内 triage 完成</li>
+      <li>高危 7 天内修复，中危 30 天内</li>
+      <li>赏金 $200 ~ $20,000，按 CVSS 与影响面定级</li>
+      <li>合规披露后 90 天可公开</li>
+    </ul>
+
+    <p class="legal">报告地址：<a href="mailto:security@omni.example" style="color:var(--navy)">security@omni.example</a> · GPG key fingerprint: <span class="kbd">7C9A 4E3B ... </span></p>
+  </div>
+</section>
+
+<!-- ============ 10. CONTACT ============ -->
+<section id="contact">
+  <h2>10. 联系我们</h2>
+  <div class="grid-3">
+    <div class="card"><h3 style="margin-top:0">安全</h3><p style="color:var(--text-2);font-size:14px">紧急安全事件、漏洞披露<br><a href="mailto:security@omni.example" style="color:var(--navy)">security@omni.example</a></p></div>
+    <div class="card"><h3 style="margin-top:0">隐私 / 合规</h3><p style="color:var(--text-2);font-size:14px">DPA、DPO、DSAR、GDPR/CCPA<br><a href="mailto:privacy@omni.example" style="color:var(--navy)">privacy@omni.example</a></p></div>
+    <div class="card"><h3 style="margin-top:0">销售 / 试用</h3><p style="color:var(--text-2);font-size:14px">合规问卷、报价、PoC<br><a href="mailto:sales@omni.example" style="color:var(--navy)">sales@omni.example</a></p></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <h4>Omni Trust Center</h4>
+  <p>This document is reviewed quarterly. Last updated 2026-04-30.</p>
+  <p style="margin-top:8px;font-size:12px"><a href="https://status.omni.example">Status</a> · <a href="#">Subscribe to changes</a> · <a href="#">Atlas vs Omni</a></p>
+</footer>
+
+<script>
+  // simple scrollspy
+  const links = document.querySelectorAll('.nav a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    const y = window.scrollY + 120;
+    let active = sections[0];
+    for(const s of sections){ if(s && s.offsetTop <= y) active = s; }
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (active && active.id)));
+  }
+  window.addEventListener('scroll', onScroll);
+</script>
+</body>
+</html>

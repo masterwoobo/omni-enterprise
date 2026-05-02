@@ -1,0 +1,105 @@
+{
+  "overall_ok": true,
+  "layers": [
+    {
+      "label": "L1 \u00b7 smoke_v2.py (algorithm + source invariants)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/smoke_v2.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  PASS  [BASIC] owner sees own private file\n  PASS  [BASIC] non-owner blocked from private\n  PASS  [BASIC] team-vis OK for team member\n  PASS  [BASIC] team-vis blocked for non-member\n  PASS  [BASIC] ws-vis OK for ws member\n  PASS  [BASIC] ws-vis blocked for non-ws-member\n  PASS  [ACL] explicit grant overrides ws boundary\n  PASS  [ACL] view ACL \u2260 edit\n  PASS  [ACL] edit ACL grants edit\n  PASS  [ACL] comment ACL is not edit\n  PASS  [ADMIN] org admin sees everything in org\n  PASS  [ADMIN] owner sees everything in org\n  PASS  [ADMIN] admin can edit anything in org\n  PASS  [CROSS-ORG] admin CANNOT see other org's file\n  PASS  [CROSS-ORG] owner CANNOT see other org's file\n  PASS  [CROSS-ORG] member CANNOT see other org's file even with ACL\n  PASS  [DELETED] soft-deleted invisible to owner\n  PASS  [DELETED] soft-deleted invisible to admin\n  PASS  [GUEST] guest with no membership sees nothing\n  PASS  [MULTI-WS] dan sees both Eng AND Sales files (ws-vis)\n  PASS  [MULTI-WS] dan still blocked from HR (not a member)\n  PASS  [WS-ADMIN] ws-admin can edit files in their ws\n  PASS  [WS-ADMIN] ws-admin CANNOT cross to another ws\n  PASS  [WS-ADMIN] only ws-admin (or org-admin) can set ws-wide visibility\n  PASS  [DEFENSIVE] None file returns False\n\n25/25 passed\n\n--- engine.py source-level invariants ---\n  PASS  filter pins org_id: needle='File.org_id == ctx.org_id'\n  PASS  filter excludes deleted: needle='File.deleted_at.is_(None)'\n  PASS  filter handles ws-vis: needle='Visibility.WS'\n  PASS  filter handles team-vis: needle='Visibility.TEAM'\n  PASS  filter handles owner: needle='File.owner_id == ctx.user_id'\n  PASS  filter handles ACL exists: needle='FileACL'\n  PASS  admin bypass: needle='ctx.is_org_admin'\n7/7 engine.py invariants present\n",
+      "stderr": "",
+      "elapsed_s": 0.026
+    },
+    {
+      "label": "L2 \u00b7 run_real_engine.py (REAL engine via stubs)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/run_real_engine.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  loaded: /sessions/great-serene-edison/mnt/outputs/omni/omni/permissions/engine.py\n  Visibility values: ['private', 'team', 'ws']\n  Action count: 28\n\n  PASS  [BASIC] owner sees own private file\n  PASS  [BASIC] non-owner blocked from private\n  PASS  [BASIC] team-vis OK for team member\n  PASS  [BASIC] team-vis blocked for non-member\n  PASS  [BASIC] ws-vis OK for ws member\n  PASS  [BASIC] ws-vis blocked for non-ws-member\n  PASS  [ACL] explicit grant overrides ws boundary\n  PASS  [ACL] view ACL \u2260 edit\n  PASS  [ACL] edit ACL grants edit\n  PASS  [ACL] comment ACL is not edit\n  PASS  [ADMIN] org admin sees everything in org\n  PASS  [ADMIN] owner sees everything in org\n  PASS  [ADMIN] admin can edit anything in org\n  PASS  [CROSS-ORG] admin CANNOT see other org's file\n  PASS  [CROSS-ORG] owner CANNOT see other org's file\n  PASS  [CROSS-ORG] member CANNOT see other-org file even with ACL\n  PASS  [DELETED] soft-deleted invisible to owner\n  PASS  [DELETED] soft-deleted invisible to admin\n  PASS  [GUEST] guest with no membership sees nothing\n  PASS  [MULTI-WS] dan sees both Eng AND Sales (ws-vis)\n  PASS  [MULTI-WS] dan still blocked from HR (not a member)\n  PASS  [WS-ADMIN] ws-admin can edit files in their ws\n  PASS  [WS-ADMIN] ws-admin CANNOT cross to another ws\n  PASS  [WS-ADMIN] only ws-admin (or org-admin) can set ws-wide visibility\n  PASS  [DEFENSIVE] None file returns False\n  PASS  [CHECK] FILE_DELETE on someone else's file \u2192 PermissionDenied\n  PASS  [CHECK] FILE_DELETE on own file \u2192 OK\n  PASS  [CHECK] WS_CREATE without org-admin \u2192 denied\n  PASS  [CHECK] WS_CREATE with org-admin \u2192 OK\n  PASS  [CHECK] AUDIT_VIEW without org-admin \u2192 denied\n  PASS  [CHECK] AUDIT_VIEW with org-admin \u2192 OK\n  PASS  [CHECK] PROPOSAL_VOTE in HR by Eng-only member \u2192 denied\n  PASS  [CHECK] PROPOSAL_VOTE in own ws \u2192 OK\n\n33/33 passed against REAL engine.py\n\n--- visible_files_filter() returns a SQL expression ---\n  type: _Expr\n  admin filter type: _Expr\n  (real exec needs Postgres \u2014 see test_tenant_isolation.py)\n",
+      "stderr": "",
+      "elapsed_s": 0.034
+    },
+    {
+      "label": "L3 \u00b7 test_atlas_import_bundle.py (Atlas wire format)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_atlas_import_bundle.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  PASS  [BUNDLE] tar.gz extraction works\n  PASS  [BUNDLE] dir input passes through\n  PASS  [MANIFEST] reads schema field\n  PASS  [MANIFEST] missing manifest raises\n  PASS  [JSONL] iter handles empty + malformed lines\n  PASS  [JSONL] missing file returns empty\n  PASS  [BLOB] resolves sha256 \u2192 file path\n  PASS  [BLOB] missing sha returns None\n  PASS  [INTEGRITY] file_count in manifest matches files.jsonl length\n\n9/9 bundle-format checks passed\n",
+      "stderr": "skip malformed line in x.jsonl: Expecting value: line 1 column 1 (char 0)\n",
+      "elapsed_s": 0.059
+    },
+    {
+      "label": "L4 \u00b7 cross_tenant_fuzz.py (10000 file-engine attacks)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/cross_tenant_fuzz.py --runs 100 --pairs 100 --seed 42",
+      "rc": 0,
+      "ok": true,
+      "stdout": "========================================================================\nCROSS-TENANT FUZZ \u2014 seed=42, runs=100, pairs=100\nReal engine: /sessions/great-serene-edison/mnt/outputs/omni/omni/permissions/engine.py\n========================================================================\n\nPhase 1: Known attack vectors from threat-model.md\n  [PASS] I-1.a admin in A reading B's file  expected=False  actual=False\n  [PASS] I-1.b owner in A reading B's file  expected=False  actual=False\n  [PASS] I-1.c cross-org ACL  expected=False  actual=False\n  [PASS] I-2 ws-vis across ws (same org but different ws)  expected=False  actual=False\n  [PASS] DEL admin reading deleted file  expected=False  actual=False\n  [PASS] E-3 ws-admin in ws_a reading ws_b file (different ws)  expected=False  actual=False\n  [PASS] team-vis across teams  expected=False  actual=False\n  [PASS] GUEST no membership reading anything  expected=False  actual=False\n  [PASS] DEFENSIVE None file  expected=False  actual=False\n  [PASS] POSITIVE owner sees own private  expected=True  actual=True\n\nPhase 2: Random fuzz \u00d7 100 worlds \u00d7 100 pairs each\n  round   1: 100 pairs (cross=70 same=30) OK\n  round   6: 100 pairs (cross=55 same=45) OK\n  round  11: 100 pairs (cross=81 same=19) OK\n  round  16: 100 pairs (cross=43 same=57) OK\n  round  21: 100 pairs (cross=84 same=16) OK\n  round  26: 100 pairs (cross=49 same=51) OK\n  round  31: 100 pairs (cross=71 same=29) OK\n  round  36: 100 pairs (cross=54 same=46) OK\n  round  41: 100 pairs (cross=80 same=20) OK\n  round  46: 100 pairs (cross=77 same=23) OK\n  round  51: 100 pairs (cross=64 same=36) OK\n  round  56: 100 pairs (cross=82 same=18) OK\n  round  61: 100 pairs (cross=68 same=32) OK\n  round  66: 100 pairs (cross=54 same=46) OK\n  round  71: 100 pairs (cross=45 same=55) OK\n  round  76: 100 pairs (cross=82 same=18) OK\n  round  81: 100 pairs (cross=77 same=23) OK\n  round  86: 100 pairs (cross=73 same=27) OK\n  round  91: 100 pairs (cross=69 same=31) OK\n  round  96: 100 pairs (cross=70 same=30) OK\n\n========================================================================\n  Total pair checks:    10000\n    Cross-org attempts: 6685  (must all be denied)\n    Same-org attempts:  3315   (must match formal spec)\n  Known-attack cases:   10 (10 pass)\n  Violations:           0\n  OVERALL:              PASS\n========================================================================\n",
+      "stderr": "",
+      "elapsed_s": 0.077
+    },
+    {
+      "label": "L5 \u00b7 search_fuzz.py (20000 search-engine attacks)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/search_fuzz.py --worlds 200 --queries 100 --seed 99",
+      "rc": 0,
+      "ok": true,
+      "stdout": "========================================================================\nSEARCH FUZZ \u2014 seed=99, worlds=200, queries/world=100\n  Total query attempts: 20,000\n========================================================================\n  world   1: 100 queries, 136 chunks, 41 files  OK\n  world   6: 100 queries, 83 chunks, 24 files  OK\n  world  11: 100 queries, 112 chunks, 33 files  OK\n  world  16: 100 queries, 141 chunks, 41 files  OK\n  world  21: 100 queries, 47 chunks, 14 files  OK\n  world  26: 100 queries, 63 chunks, 18 files  OK\n  world  31: 100 queries, 117 chunks, 33 files  OK\n  world  36: 100 queries, 128 chunks, 37 files  OK\n  world  41: 100 queries, 52 chunks, 14 files  OK\n  world  46: 100 queries, 86 chunks, 25 files  OK\n  world  51: 100 queries, 98 chunks, 26 files  OK\n  world  56: 100 queries, 130 chunks, 37 files  OK\n  world  61: 100 queries, 39 chunks, 12 files  OK\n  world  66: 100 queries, 107 chunks, 29 files  OK\n  world  71: 100 queries, 105 chunks, 32 files  OK\n  world  76: 100 queries, 133 chunks, 38 files  OK\n  world  81: 100 queries, 65 chunks, 16 files  OK\n  world  86: 100 queries, 63 chunks, 16 files  OK\n  world  91: 100 queries, 107 chunks, 29 files  OK\n  world  96: 100 queries, 58 chunks, 17 files  OK\n  world 101: 100 queries, 135 chunks, 39 files  OK\n  world 106: 100 queries, 61 chunks, 17 files  OK\n  world 111: 100 queries, 56 chunks, 17 files  OK\n  world 116: 100 queries, 94 chunks, 26 files  OK\n  world 121: 100 queries, 89 chunks, 26 files  OK\n  world 126: 100 queries, 93 chunks, 28 files  OK\n  world 131: 100 queries, 114 chunks, 32 files  OK\n  world 136: 100 queries, 154 chunks, 41 files  OK\n  world 141: 100 queries, 103 chunks, 31 files  OK\n  world 146: 100 queries, 41 chunks, 13 files  OK\n  world 151: 100 queries, 90 chunks, 27 files  OK\n  world 156: 100 queries, 65 chunks, 21 files  OK\n  world 161: 100 queries, 70 chunks, 19 files  OK\n  world 166: 100 queries, 79 chunks, 24 files  OK\n  world 171: 100 queries, 126 chunks, 39 files  OK\n  world 176: 100 queries, 124 chunks, 41 files  OK\n  world 181: 100 queries, 98 chunks, 27 files  OK\n  world 186: 100 queries, 88 chunks, 26 files  OK\n  world 191: 100 queries, 73 chunks, 20 files  OK\n  world 196: 100 queries, 85 chunks, 24 files  OK\n\n========================================================================\n  Total search queries:        20,000\n  Adversarial queries:         9,967  (using victim's exact text)\n  Total chunks across worlds:  18,763\n  Cross-org leaks:             0\n  Permission bypasses:         0\n  OVERALL:                     PASS\n========================================================================\n",
+      "stderr": "",
+      "elapsed_s": 3.227
+    },
+    {
+      "label": "L6 \u00b7 test_storage_local.py (REAL local storage)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_storage_local.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  PASS  [BASIC] put + get round-trip\n  PASS  [BASIC] exists is True after put, False before\n  PASS  [BASIC] get on missing raises BlobNotFound\n  PASS  [DEDUP] re-put same sha \u2192 dedup_hit=True, no rewrite\n  PASS  [HASH] mismatch sha rejected, partial cleaned, blob NOT created\n  PASS  [HASH] uppercase sha normalized to lowercase\n  PASS  [INPUT] bad sha length raises\n  PASS  [DELETE] delete then get raises BlobNotFound\n  PASS  [DELETE] idempotent on absent blob\n  PASS  [RACE] 20 threads put same sha \u2192 1 blob, all succeed\n  PASS  [STREAM] 10MB upload doesn't materialize fully in memory\n  PASS  [STREAM] reading from a deterministic generator-backed stream works\n  PASS  [URL] presigned url has sha + exp + sig\n  PASS  [URL] presigned url for missing blob raises\n  PASS  [URL] verify_signed_url accepts valid + rejects expired/tampered\n  PASS  [URL] download_filename appended\n  PASS  [SAFETY] wipe_for_tests refuses non-test path\n\n17/17 local-storage tests passed\n",
+      "stderr": "",
+      "elapsed_s": 0.091
+    },
+    {
+      "label": "L7 \u00b7 test_llm.py (LLM provider + budget + cost)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_llm.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  PASS  [STUB] determinism: same prompt \u2192 same response\n  PASS  [STUB] different prompts \u2192 different responses\n  PASS  [STUB] empty prompt raises LLMError\n  PASS  [STUB] cost > 0 with non-trivial prompt\n  PASS  [STUB] set_failure injects error\n  PASS  [STUB] respects max_tokens cap\n  PASS  [BUDGET] no cap \u2192 check is no-op\n  PASS  [BUDGET] cap of $0 = blocked from start\n  PASS  [BUDGET] cap reached after charges\n  PASS  [BUDGET] integer micro-cents avoid float drift\n  PASS  [BUDGET] month rollover resets used\n  PASS  [BUDGET] charge across orgs isolated\n  PASS  [COST] record + total_for\n  PASS  [COST] org isolation\n  PASS  [COST] entries filterable by purpose\n  PASS  [ROUTE] default = stub when env not set\n  PASS  [ROUTE] explicit override\n  PASS  [ROUTE] unknown provider raises\n  PASS  [ROUTE] anthropic provider exists but blocks (Phase 1 placeholder)\n  PASS  [CALL] happy path: stub \u2192 cost recorded \u2192 budget charged\n  PASS  [CALL] budget exceeded \u2192 no provider call, no cost log entry\n  PASS  [CALL] cross-org budget isolation\n  PASS  [CALL] provider failure does NOT charge budget\n  PASS  [CALL] purpose attribution (search vs summary)\n\n24/24 LLM tests passed\n",
+      "stderr": "",
+      "elapsed_s": 0.031
+    },
+    {
+      "label": "L8 \u00b7 test_e2e_pipeline.py (full RAG + 200 fuzz queries)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_e2e_pipeline.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  PASS  [E2E] full pipeline: ingest \u2192 search \u2192 rerank \u2192 answer\n  PASS  [E2E] cross-tenant: Org A asks \u2192 no Org B chunks in answer\n  PASS  [E2E] budget exceeded blocks rerank AND answer\n  PASS  [E2E] cost attribution: rerank + qa logged separately\n  PASS  [E2E] empty query returns 'don't have' without spending\n      ran 200 queries, examined 930 chunks-into-LLM, leaks=0\n  PASS  [E2E-FUZZ] 200 random world+query \u2192 no cross-org citations\n\n6/6 E2E tests passed\n",
+      "stderr": "",
+      "elapsed_s": 0.064
+    },
+    {
+      "label": "L9 \u00b7 test_qa_router.py (HTTP boundary + defense-in-depth)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/omni/tests/test_qa_router.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "  PASS  [ROUTE] empty query \u2192 400\n  PASS  [ROUTE] member targeting workspace outside scope \u2192 403\n  PASS  [ROUTE] org-admin can target any workspace in own org\n  PASS  [ROUTE] budget exceeded \u2192 429\n  PASS  [ROUTE] happy path returns answer with org echo\n  PASS  [ROUTE] chunks_provider returning cross-org chunk \u2192 500 + don't leak\n\n6/6 qa_router tests passed\n",
+      "stderr": "",
+      "elapsed_s": 0.04
+    },
+    {
+      "label": "L10 \u00b7 _verify_deliverables.py (HTML/MD/links/compile)",
+      "cmd": "/usr/bin/python3 /sessions/great-serene-edison/mnt/outputs/_verify_deliverables.py",
+      "rc": 0,
+      "ok": true,
+      "stdout": "========================================================================\nOMNI DELIVERABLES VERIFICATION\n========================================================================\n\n[MD  ]   omni-prd.md   (22,684 bytes)\n        struct: H1=7  H2=13  H3=21  words=2,399  code-pairs=12\n        links:  total=0  internal=0  broken=0\n\n[MD  ]   omni-migration.md   (14,891 bytes)\n        struct: H1=20  H2=11  H3=19  words=1,429  code-pairs=12\n        links:  total=0  internal=0  broken=0\n\n[HTML]   omni-trust-center.html   (35,629 bytes)\n        parse: tags=  479  errors=0  status=OK\n        links:  total=6  internal=0  broken=0\n\n[HTML]   omni-pitch.html   (26,849 bytes)\n        parse: tags=  335  errors=0  status=OK\n        links:  total=3  internal=2  broken=0\n\n[HTML]   omni-index.html   (19,105 bytes)\n        parse: tags=  249  errors=0  status=OK\n        links:  total=11  internal=11  broken=0\n\n[MD  ]   omni-phase2-plan.md   (14,003 bytes)\n        struct: H1=1  H2=10  H3=8  words=1,940  code-pairs=1\n        links:  total=0  internal=0  broken=0\n\n[HTML]   omni-er-diagram.html   (25,074 bytes)\n        parse: tags=  299  errors=0  status=OK\n        links:  total=0  internal=0  broken=0\n\n[HTML]   omni-exec-summary.html   (14,157 bytes)\n        parse: tags=  148  errors=0  status=OK\n        links:  total=1  internal=1  broken=0\n\n[MD  ]   omni-sprint1-tickets.md   (12,923 bytes)\n        struct: H1=1  H2=14  H3=34  words=1,812  code-pairs=4\n        links:  total=0  internal=0  broken=0\n\n[MD  ]   omni-threat-model.md   (13,623 bytes)\n        struct: H1=1  H2=10  H3=20  words=1,433  code-pairs=2\n        links:  total=1  internal=0  broken=0\n\n[MD  ]   omni-attack-tree.md   (9,341 bytes)\n        struct: H1=1  H2=8  H3=7  words=873  code-pairs=11\n        links:  total=0  internal=0  broken=0\n\n[MD  ]   omni/README.md   (3,981 bytes)\n        struct: H1=6  H2=3  H3=0  words=543  code-pairs=2\n        links:  total=0  internal=0  broken=0\n\n========================================================================\nCODE SKELETON (omni/) sanity\n========================================================================\n  python files: 63\n  total lines:  8,795\n  compile:      63/63 OK\n\n========================================================================\nOVERALL: PASS\n========================================================================\n",
+      "stderr": "",
+      "elapsed_s": 0.164
+    },
+    {
+      "label": "Structural checks",
+      "cmd": "(in-process)",
+      "ok": true,
+      "stdout": "  python files                                     63   PASS\n  total lines                                      8795   PASS\n  required files                                   20/20   PASS\n  engine invariants                                7/7   PASS\n  search invariants                                5/5   PASS\n  permissions exports visible_files_filter         yes   PASS",
+      "stderr": "",
+      "elapsed_s": 0.0,
+      "rc": 0
+    }
+  ],
+  "total_elapsed_s": 3.8130000000000006
+}

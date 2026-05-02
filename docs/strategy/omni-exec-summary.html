@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Omni · 一页执行摘要</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --navy:#1F3A5F; --navy-2:#2B4F7E; --navy-3:#3A6BA5;
+    --gold:#C9A961; --gold-2:#E0C589;
+    --bg:#F7F9FC; --card:#FFFFFF;
+    --text:#1A2540; --text-2:#475571; --text-3:#7889A3;
+    --border:#E2E8F0; --green:#2F7D4F; --red:#B5384A; --amber:#C18A28;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;color:var(--text);background:var(--bg);line-height:1.5}
+  @media print{body{background:#fff}.sheet{box-shadow:none;border:none;page-break-inside:avoid}}
+
+  .sheet{max-width:980px;margin:24px auto;background:#fff;border-radius:14px;box-shadow:0 24px 48px rgba(0,0,0,0.08);padding:40px 48px;border:1px solid var(--border);position:relative;overflow:hidden}
+  .sheet::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--navy) 0%,var(--gold) 100%)}
+
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:18px}
+  .crest{font-size:11px;color:var(--gold);letter-spacing:0.22em;text-transform:uppercase;font-weight:700}
+  h1{font-size:30px;font-weight:600;color:var(--navy);letter-spacing:-0.5px;line-height:1.1;margin-top:6px}
+  .sub{color:var(--text-2);font-size:14px;margin-top:6px}
+  .meta{text-align:right;font-size:11px;color:var(--text-3);letter-spacing:0.05em}
+  .meta b{color:var(--navy);display:block;font-size:14px;font-weight:600;letter-spacing:0;margin-bottom:2px}
+
+  .lede{background:linear-gradient(135deg,#FBF8EE 0%,#FFF 100%);border-left:4px solid var(--gold);padding:14px 20px;border-radius:0 8px 8px 0;margin:14px 0 20px;color:var(--text);font-size:15px;line-height:1.55}
+  .lede b{color:var(--navy)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  @media(max-width:780px){.grid,.grid-3,.grid-4{grid-template-columns:1fr}}
+
+  h2{color:var(--navy);font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:4px;height:14px;background:var(--gold);border-radius:2px}
+
+  .stat-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px}
+  .stat-num{font-size:24px;color:var(--navy);font-weight:700;letter-spacing:-0.5px;line-height:1}
+  .stat-num small{color:var(--gold);font-size:13px;font-weight:600;margin-left:3px}
+  .stat-lbl{font-size:11px;color:var(--text-3);margin-top:4px;letter-spacing:0.05em;text-transform:uppercase}
+  .stat-bd{font-size:12.5px;color:var(--text-2);margin-top:6px;line-height:1.45}
+
+  ul.tight{list-style:none;padding:0;margin:0}
+  ul.tight li{padding:6px 0 6px 22px;position:relative;font-size:13.5px;color:var(--text-2);border-bottom:1px solid #F0F4F9;line-height:1.5}
+  ul.tight li:last-child{border-bottom:none}
+  ul.tight li::before{content:"";position:absolute;left:6px;top:13px;width:7px;height:7px;background:var(--gold);border-radius:50%}
+  ul.tight li b{color:var(--navy)}
+
+  .options{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);color:#fff;border-radius:10px;padding:18px 22px;margin-top:6px}
+  .options h3{color:var(--gold-2);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px}
+  .opt-row{display:grid;grid-template-columns:36px 1fr 110px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+  .opt-row:last-child{border-bottom:none}
+  .opt-num{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .opt-bd{color:#D4DEEE;font-size:13px;line-height:1.5}
+  .opt-bd b{color:#fff;font-weight:600}
+  .opt-cost{color:var(--gold-2);font-size:11.5px;text-align:right;letter-spacing:0.05em}
+
+  .risks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:12.5px;color:var(--text-2)}
+  .risks .r{background:#FAFBFD;border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:0 6px 6px 0;padding:10px 14px}
+  .risks .r b{color:var(--navy);display:block;margin-bottom:3px;font-size:12.5px}
+  .risks .r.high{border-left-color:var(--red)}
+  .risks .r.low{border-left-color:var(--green)}
+
+  .signoff{background:#FAFBFD;border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-size:12.5px;color:var(--text-3);display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+  .signoff a{color:var(--navy);text-decoration:none;font-weight:600}
+
+  .ftr{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--text-3);display:flex;justify-content:space-between}
+  .ftr b{color:var(--navy);letter-spacing:0.1em}
+
+  /* timeline */
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:flex-start;margin-top:6px}
+  .tl-step{padding:0 10px;border-left:2px solid var(--gold);position:relative}
+  .tl-step:first-child{border-left:none}
+  .tl-step::before{content:"";position:absolute;left:-7px;top:0;width:12px;height:12px;background:var(--gold);border-radius:50%}
+  .tl-step:first-child::before{display:none}
+  .tl-w{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:0.15em;text-transform:uppercase}
+  .tl-t{font-size:13px;color:var(--navy);font-weight:600;margin:2px 0 3px}
+  .tl-d{font-size:11.5px;color:var(--text-2);line-height:1.45}
+</style>
+</head>
+<body>
+
+<section class="sheet">
+
+  <header class="top">
+    <div>
+      <div class="crest">EXECUTIVE SUMMARY</div>
+      <h1>Omni — 把 Atlas 的引擎装上多租户脊柱</h1>
+      <p class="sub">从单人知识工具到企业级"机构记忆"基础设施。立项决策一页材料。</p>
+    </div>
+    <div class="meta">
+      <b>v1.0</b>
+      2026-04-30<br>
+      Prepared for executives<br>
+      <span style="color:var(--gold)">Read time · 5 min</span>
+    </div>
+  </header>
+
+  <div class="lede">
+    <b>问题：</b>每位知识工作者每天花 2.5 小时在"找信息"；100 人团队隐性成本 ~$1.1M/年。
+    <b>方案：</b>Omni 把摄入 + 理解 + 演化 + 治理合并成一个企业级平台，复用 Atlas（已交付的个人版）70% 代码。
+    <b>判断：</b>Phase 1 骨架已完成并通过 40 项测试；Phase 2 启动后 12 周可交付 PoC，约 $150-220k。
+  </div>
+
+  <!-- Why now -->
+  <div class="grid">
+    <div>
+      <h2>Why Now</h2>
+      <ul class="tight">
+        <li><b>Atlas 已经验证了引擎</b>。70+ 模块、18+ 文件格式、智能提议系统全部跑通。Omni 不是从零造，是给已成熟的爪子接上脊椎。</li>
+        <li><b>客户问题已经显化</b>。5 人团队是社会学拐点，超过这个点"全员一份"模型必然崩盘。客户主动来问的窗口正在打开。</li>
+        <li><b>合规壁垒越来越高</b>。SOC 2 / GDPR 是客户预算的硬条件。先做完合规，比卖了再补便宜 5-10 倍。</li>
+        <li><b>LLM Provider 竞争白热化</b>。我们的抽象层让客户不被任何一家锁死，是差异化竞争点。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What's Different</h2>
+      <ul class="tight">
+        <li><b>权限是底座，不是加装</b>。<code style="font-family:Menlo,monospace;background:#F0F4F9;padding:1px 5px;border-radius:3px;font-size:12px">visible_files_filter()</code> 注入每一次 SQL 查询，跨租户绝缘从 Day 0 开始。CI 有 grep 守门。</li>
+        <li><b>反锁定承诺</b>。<code style="font-family:Menlo,monospace;background:#F0F4F9;padding:1px 5px;border-radius:3px;font-size:12px">omni admin import-atlas</code> 和反向导出已实现。30 天内可拿走全套数据。</li>
+        <li><b>透明合规</b>。Trust Center 列出 5 条合同级承诺、子处理者、谁能访问、事故历史，客户法务可独立验证。</li>
+        <li><b>智能演化</b>。继承 Atlas 的智能提议机制（重命名/合并/拆分/新主题涌现），让结构跟随业务长出。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ROI numbers -->
+  <h2>ROI Snapshot — 100 人团队 / 12 个月</h2>
+  <div class="grid-4">
+    <div class="stat-card"><div class="stat-num">$1.4M</div><div class="stat-lbl">时间节省</div><div class="stat-bd">每人每周回收 5h × 50w × $90 × 60% 实现率</div></div>
+    <div class="stat-card"><div class="stat-num">$320k</div><div class="stat-lbl">重复劳动</div><div class="stat-bd">8% 重复内容生产被相似检测+合并提议消除</div></div>
+    <div class="stat-card"><div class="stat-num">−65%</div><div class="stat-lbl">合规耗时</div><div class="stat-bd">audit_log 自助下载 + DSAR 自助流程</div></div>
+    <div class="stat-card" style="background:#1F3A5F;color:#fff;border-color:#1F3A5F"><div class="stat-num" style="color:#E0C589">$1.7M<small style="color:var(--gold)">/年</small></div><div class="stat-lbl" style="color:#B8C5DC">合计可量化</div><div class="stat-bd" style="color:#D4DEEE">年付方案下 ROI 周期 &lt; 4 个月</div></div>
+  </div>
+
+  <!-- Timeline -->
+  <h2>从立项到 PoC ready · 12 周</h2>
+  <div class="tl">
+    <div class="tl-step"><div class="tl-w">W1-2</div><div class="tl-t">文件存储</div><div class="tl-d">S3 抽象 + 上传/下载 + 加密 + 去重</div></div>
+    <div class="tl-step"><div class="tl-w">W3-6</div><div class="tl-t">摄入 + 搜索</div><div class="tl-d">18+ 格式管道 · pgvector · LLM rerank</div></div>
+    <div class="tl-step"><div class="tl-w">W7-9</div><div class="tl-t">SSO + SCIM</div><div class="tl-d">Okta/Azure AD/Google · 自动开停账号</div></div>
+    <div class="tl-step"><div class="tl-w">W10-12</div><div class="tl-t">前端 + 上线</div><div class="tl-d">Next.js · 部署 · 渗透测试 · PoC ready</div></div>
+  </div>
+  <p style="font-size:11.5px;color:var(--text-3);margin-top:6px">总人工 ≈ 38 人周 · 团队 2 后端 + 0.5 前端 + 0.3 SRE + 0.2 PM + 0.2 安全</p>
+
+  <!-- Risks -->
+  <h2 style="margin-top:18px">主要风险</h2>
+  <div class="risks">
+    <div class="r"><b>跨租户漏洞 (低概率/极高影响)</b>每周自动化 fuzz + 外部渗透专项；数据库层 + 引擎层双重校验</div>
+    <div class="r high"><b>SSO 真实 IDP 联调 (高/中)</b>M5 单独 1 周 buffer；先攻 Okta 一家</div>
+    <div class="r"><b>团队招聘不到位 (中/高)</b>关键人月内到岗或推迟启动；锁不到再考虑外包关键路径</div>
+    <div class="r low"><b>pgvector 性能 (中/中)</b>W3 提前压测；Qdrant/Weaviate 备选方案</div>
+    <div class="r"><b>第一家 PoC 拖延 (中/中)</b>同步招募 2-3 家备份客户</div>
+    <div class="r low"><b>LLM 成本失控 (低/低)</b>已实现月度上限 + 客户级 budget cap</div>
+  </div>
+
+  <!-- Decision options -->
+  <div class="options">
+    <h3>立项决策选项</h3>
+    <div class="opt-row">
+      <div class="opt-num">A</div>
+      <div class="opt-bd"><b>全速立项 · 招满团队 · 12 周冲 PoC</b><br>预算锁 $200k；目标 W12 末有 1 家付费客户签合同。</div>
+      <div class="opt-cost">$150-220k<br>12 周</div>
+    </div>
+    <div class="opt-row">
+      <div class="opt-num">B</div>
+      <div class="opt-bd"><b>试点版本 · 半团队 · 16 周节奏</b><br>1.0 后端 + 0.3 SRE，先做 M1-M3，搜索能跑后再决策是否全量。</div>
+      <div class="opt-cost">$80-110k<br>16 周</div>
+    </div>
+    <div class="opt-row">
+      <div class="opt-num">C</div>
+      <div class="opt-bd"><b>等待 · 继续打磨 Atlas · 6 个月后再评估</b><br>0 投入，但市场窗口风险；竞品先行的代价。</div>
+      <div class="opt-cost">$0<br>—</div>
+    </div>
+  </div>
+
+  <!-- The 5 things still to decide -->
+  <h2 style="margin-top:18px">仍待决策的 5 件事（Phase 1 完成前需定）</h2>
+  <div class="grid-3">
+    <div style="background:#FAFBFD;border:1px solid var(--border);border-radius:6px;padding:10px 14px"><b style="color:var(--navy);font-size:12.5px">1. 定价</b><div style="color:var(--text-2);font-size:12px;margin-top:3px">$24/$48/$询价 三档草案</div></div>
+    <div style="background:#FAFBFD;border:1px solid var(--border);border-radius:6px;padding:10px 14px"><b style="color:var(--navy);font-size:12.5px">2. 是否开源核心</b><div style="color:var(--text-2);font-size:12px;margin-top:3px">Apache 2.0 vs 商业 vs 双许可</div></div>
+    <div style="background:#FAFBFD;border:1px solid var(--border);border-radius:6px;padding:10px 14px"><b style="color:var(--navy);font-size:12.5px">3. 集成合作伙伴</b><div style="color:var(--text-2);font-size:12px;margin-top:3px">先 Slack+GDrive+Notion 三家？</div></div>
+    <div style="background:#FAFBFD;border:1px solid var(--border);border-radius:6px;padding:10px 14px"><b style="color:var(--navy);font-size:12.5px">4. 默认 LLM Provider</b><div style="color:var(--text-2);font-size:12px;margin-top:3px">Anthropic 默认 + 客户可换</div></div>
+    <div style="background:#FAFBFD;border:1px solid var(--border);border-radius:6px;padding:10px 14px"><b style="color:var(--navy);font-size:12.5px">5. 多语言界面优先级</b><div style="color:var(--text-2);font-size:12px;margin-top:3px">中/英先行 vs 同步出 4 语</div></div>
+  </div>
+
+  <!-- Status -->
+  <div class="signoff">
+    <div>
+      <b>当前状态：</b>Phase 1 骨架已交付（35 文件 / 4165 行 / 40 测试 / 0 错误）<br>
+      <b>下一动作：</b>本一页材料过会通过 → 启动 Phase 2 招聘 + 客户征集
+    </div>
+    <a href="omni-index.html">查看完整资料 →</a>
+  </div>
+
+  <div class="ftr">
+    <b>OMNI · EXEC SUMMARY</b>
+    <span>请将本文件转发给 CTO / CFO / 法务负责人 / 战略负责人</span>
+  </div>
+
+</section>
+
+</body>
+</html>

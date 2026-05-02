@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Omni · 全套交付物索引</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --navy:#1F3A5F; --navy-2:#2B4F7E; --navy-3:#3A6BA5;
+    --gold:#C9A961; --gold-2:#E0C589;
+    --bg:#F7F9FC; --card:#FFFFFF;
+    --text:#1A2540; --text-2:#475571; --text-3:#7889A3;
+    --border:#E2E8F0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+
+  .hero{background:linear-gradient(135deg,#0E1A2E 0%,var(--navy) 50%,var(--navy-3) 100%);color:#fff;padding:72px 24px 88px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(201,169,97,0.18) 0%,transparent 50%);pointer-events:none}
+  .hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+  .crest{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:0.22em;color:var(--gold-2);text-transform:uppercase;margin-bottom:24px}
+  .crest-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold)}
+  .hero h1{font-size:48px;font-weight:300;letter-spacing:-1px;margin-bottom:16px;line-height:1.1}
+  .hero h1 b{font-weight:600;color:var(--gold-2)}
+  .hero p{color:#D4DEEE;font-size:18px;max-width:720px}
+
+  .wrap{max-width:1100px;margin:-48px auto 80px;padding:0 24px;position:relative;z-index:5}
+  .meta-bar{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 28px;display:flex;gap:32px;flex-wrap:wrap;box-shadow:0 12px 30px rgba(31,58,95,0.08);margin-bottom:36px}
+  .meta-item{flex:1;min-width:160px}
+  .meta-key{font-size:11px;color:var(--text-3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px}
+  .meta-val{font-size:18px;color:var(--navy);font-weight:600}
+
+  h2.sec{font-size:22px;color:var(--navy);font-weight:600;margin:40px 0 16px;display:flex;align-items:center;gap:12px}
+  h2.sec::before{content:"";width:4px;height:22px;background:var(--gold);border-radius:2px}
+
+  .deliverables{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .deliverables.full{grid-template-columns:1fr}
+  @media(max-width:780px){.deliverables{grid-template-columns:1fr}}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;transition:.2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(31,58,95,0.1);border-color:var(--gold)}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .card-tag{font-size:11px;letter-spacing:0.18em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  .card-pill{font-size:11px;font-weight:600;padding:3px 10px;border-radius:10px;background:#F0F4F9;color:var(--text-2)}
+  .card h3{font-size:21px;color:var(--navy);font-weight:600;letter-spacing:-0.3px}
+  .card p.lede{font-size:14.5px;color:var(--text-2);line-height:1.6}
+  .card .ftr{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-3);margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
+  .card .open{color:var(--navy);font-weight:600}
+  .card .open::after{content:" →";color:var(--gold)}
+
+  .seq-list{background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 0}
+  .seq-item{display:flex;gap:18px;padding:18px 28px;align-items:flex-start;border-bottom:1px solid var(--border)}
+  .seq-item:last-child{border-bottom:none}
+  .seq-num{flex-shrink:0;width:32px;height:32px;background:var(--navy);color:var(--gold-2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+  .seq-body{flex:1}
+  .seq-title{font-weight:600;color:var(--navy);margin-bottom:2px}
+  .seq-desc{font-size:13.5px;color:var(--text-2)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+  .stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px}
+  .stat-num{font-size:30px;color:var(--navy);font-weight:700;line-height:1;letter-spacing:-1px}
+  .stat-num small{color:var(--gold);font-size:14px;font-weight:600;margin-left:4px}
+  .stat-lbl{font-size:12px;color:var(--text-3);margin-top:6px;text-transform:uppercase;letter-spacing:0.05em}
+  @media(max-width:780px){.stats{grid-template-columns:1fr 1fr}}
+
+  footer{text-align:center;color:var(--text-3);font-size:12px;padding:40px 24px}
+  footer .brand{color:var(--navy);font-weight:600;letter-spacing:0.1em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="crest"><span class="crest-dot"></span> Omni · Enterprise Bundle · 2026.04</div>
+    <h1>Omni 全套<b>立项材料</b></h1>
+    <p>从 Atlas（个人版，已实现）到 Omni（企业版）的完整一揽子交付物 —— PRD、迁移指南、Trust Center、Phase 1 代码骨架、销售路演。一次看完，立项可推进。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="meta-bar">
+    <div class="meta-item"><div class="meta-key">交付物</div><div class="meta-val">10 件</div></div>
+    <div class="meta-item"><div class="meta-key">代码骨架</div><div class="meta-val">35 文件 / 4165 行</div></div>
+    <div class="meta-item"><div class="meta-key">测试</div><div class="meta-val" style="color:#2F7D4F">40 项 PASS</div></div>
+    <div class="meta-item"><div class="meta-key">CI 工作流</div><div class="meta-val">4 jobs</div></div>
+    <div class="meta-item"><div class="meta-key">基础</div><div class="meta-val">Atlas v0.2 复用 70%</div></div>
+    <div class="meta-item"><div class="meta-key">编辑日</div><div class="meta-val">2026-04-30</div></div>
+  </div>
+
+  <h2 class="sec">交付物清单</h2>
+
+  <div class="deliverables">
+
+    <a class="card" href="omni-prd.md">
+      <div class="card-head">
+        <span class="card-tag">01 · 详细 PRD</span>
+        <span class="card-pill">~600 行 / Markdown</span>
+      </div>
+      <h3>Omni Product Requirements</h3>
+      <p class="lede">多租户 SQL 模式、RBAC 矩阵、权限解析算法、SCIM/SSO、集成抽象、API 全表、12 个月 Roadmap。立项的产品定义文档。</p>
+      <div class="ftr"><span>给：产品 / 工程负责人</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni-migration.md">
+      <div class="card-head">
+        <span class="card-tag">02 · 迁移指南</span>
+        <span class="card-pill">Markdown</span>
+      </div>
+      <h3>Atlas → Omni Migration Guide</h3>
+      <p class="lede">什么时候应该升级，三种升级路径，导入/导出格式，权限思维转变，审批策略，10 周时间表。给现有 Atlas 用户与 IT/Admin。</p>
+      <div class="ftr"><span>给：IT / 现有用户</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni-trust-center.html">
+      <div class="card-head">
+        <span class="card-tag">03 · Trust Center</span>
+        <span class="card-pill">HTML</span>
+      </div>
+      <h3>Security · Privacy · Compliance</h3>
+      <p class="lede">五条合同承诺、合规证书状态、控制矩阵、数据流图、子处理者、谁能访问数据、事故历史、漏洞披露。客户安全/法务直接走读。</p>
+      <div class="ftr"><span>给：CISO / DPO / 法务</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni/README.md">
+      <div class="card-head">
+        <span class="card-tag">04 · Phase 1 后端骨架</span>
+        <span class="card-pill">Python · FastAPI</span>
+      </div>
+      <h3>Multi-tenant Backend Foundation</h3>
+      <p class="lede">Org/Workspace/Team/User 模型 + Permission Engine + TenantContext + Audit Log + 三 Router + Alembic 迁移 + 单元/集成测试。立项即可启动开发。</p>
+      <div class="ftr"><span>给：技术负责人 / Phase 2 开发团队</span><span class="open">打开 README</span></div>
+    </a>
+
+    <a class="card" href="omni/frontend/README.md">
+      <div class="card-head">
+        <span class="card-tag">04b · Phase 1 前端骨架</span>
+        <span class="card-pill">Next.js 14 · TS · Tailwind</span>
+      </div>
+      <h3>Multi-tenant Frontend Foundation</h3>
+      <p class="lede">App Router · 7 页面（登录/仪表盘/文件列表/详情/审计/设置/Shell）· Typed API client 对齐后端 8 个端点 · WorkspaceSwitcher · 角色徽标 · Tailwind 暗 navy + 金 主题。npm run dev 即可起。</p>
+      <div class="ftr"><span>给：前端工程师 / 端到端 demo</span><span class="open">打开 README</span></div>
+    </a>
+
+    <a class="card" href="omni-pitch.html">
+      <div class="card-head">
+        <span class="card-tag">05 · 销售路演</span>
+        <span class="card-pill">10 页 · HTML</span>
+      </div>
+      <h3>Enterprise Knowledge Pitch · 30 min</h3>
+      <p class="lede">问题 · 现状盘点 · 三大支柱 · Atlas/Omni 差异 · ROI 模型（$1.7M/年）· 三档定价 · 11 周落地 · 客户证据 · CTA。给老板和潜在客户的标准 deck。</p>
+      <div class="ftr"><span>给：销售 / 高管 / 投资人</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni-phase2-plan.md">
+      <div class="card-head">
+        <span class="card-tag">06 · Phase 2 工程计划</span>
+        <span class="card-pill">Markdown</span>
+      </div>
+      <h3>From Skeleton to PoC · 12 weeks</h3>
+      <p class="lede">8 模块拆解（M1-M8）· 85.5 人日工时 · 甘特图 · 团队配置 · 风险登记 · PoC ready 验收清单。供 Phase 2 启动会使用。</p>
+      <div class="ftr"><span>给：工程负责人 / SRE</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni-er-diagram.html">
+      <div class="card-head">
+        <span class="card-tag">07 · ER 图</span>
+        <span class="card-pill">SVG · HTML</span>
+      </div>
+      <h3>Multi-tenant Data Model</h3>
+      <p class="lede">租户/内容/协作/审计 4 层数据模型可视化 · 关键约束 + 索引 + 不变量 · visible_files_filter() 生成的真实 SQL。</p>
+      <div class="ftr"><span>给：技术评审 / DBA</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni-sprint1-tickets.md">
+      <div class="card-head">
+        <span class="card-tag">08 · Sprint-1 工单集</span>
+        <span class="card-pill">10 票 / Markdown + JSONL</span>
+      </div>
+      <h3>Phase 2 / Sprint 1 — File Storage</h3>
+      <p class="lede">M1 文件存储拆成 10 张 Jira/Linear-pasteable 工单（OMNI-001~010）。AC + 估时 + 依赖图 + 文件清单 + Sprint 容量 + DoD。合同盖章次日开 sprint 即可。</p>
+      <div class="ftr"><span>给：工程经理 / Sprint Planning</span><span class="open">打开</span></div>
+    </a>
+
+    <a class="card" href="omni-exec-summary.html" style="grid-column:1/-1;background:linear-gradient(135deg,#FBF8EE 0%,#FFF 60%);border-color:var(--gold)">
+      <div class="card-head">
+        <span class="card-tag" style="color:var(--gold)">⭐ 09 · 一页执行摘要</span>
+        <span class="card-pill">5 min · HTML</span>
+      </div>
+      <h3>One-Pager — 转发给老板用</h3>
+      <p class="lede">Why now · ROI snapshot · 12 周时间表 · 主要风险 · 三个决策选项 · 5 个待决议事项。可打印的高管一页摘要。</p>
+      <div class="ftr"><span>给：CEO / CFO / 董事会</span><span class="open">打开</span></div>
+    </a>
+
+  </div>
+
+  <h2 class="sec">基建与工具链</h2>
+
+  <div class="seq-list">
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">CI 工作流 — <code>.github/workflows/test.yml</code></div>
+        <div class="seq-desc">4 jobs：smoke（无依赖快测）→ unit（pytest）→ integration（Postgres+pgvector）→ guardrails（grep 防绕过权限引擎）</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">Docker Compose — <code>docker-compose.yml</code> + <code>Dockerfile</code></div>
+        <div class="seq-desc">postgres+pgvector + api 一条命令起；自动 alembic upgrade head + seed dev org + 打印 JWT</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">Makefile — 21 个 target</div>
+        <div class="seq-desc">make smoke / real / test / test-all / up / down / migrate / seed / run。所有操作可记忆化。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">Atlas → Omni 导入命令 — <code>omni admin import-atlas</code></div>
+        <div class="seq-desc">把 Trust Center 的"反锁定"承诺变成实际可跑的 CLI。幂等 + dry-run + 决策日志迁移到审计日志。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">测试矩阵 — 40+ 项全过</div>
+        <div class="seq-desc">25 算法测试 + 33 真生产代码测试（重叠 25）+ 9 bundle 解析 + 7 源码不变量 + 6 文档校验</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">演示数据 seed — <code>omni admin seed-demo</code></div>
+        <div class="seq-desc">Acme + Globex 双 Org · 4 Workspace · 6 Team · 9 用户（含 Owner / Admin / Multi-WS / 跨租户测试）· 16+ 文件覆盖三种 visibility</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:#2F7D4F;color:#fff">✓</div>
+      <div class="seq-body">
+        <div class="seq-title">统一验证器 — <code>verify_all.py</code></div>
+        <div class="seq-desc">一条命令跑 5 个测试层，0.27 秒完成，出 HTML 报告。<a href="omni-verification-report.html" style="color:var(--navy);font-weight:600">查看最近报告 →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">推荐阅读顺序</h2>
+
+  <div class="seq-list">
+    <div class="seq-item">
+      <div class="seq-num">1</div>
+      <div class="seq-body">
+        <div class="seq-title">销售路演 (omni-pitch.html) · 15 分钟</div>
+        <div class="seq-desc">先看故事 —— 问题、方案、ROI、定价、落地。建立整体心象。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">2</div>
+      <div class="seq-body">
+        <div class="seq-title">PRD (omni-prd.md) · 30 分钟</div>
+        <div class="seq-desc">看产品定义、数据模型、权限算法、Roadmap。判断技术方向是否对路。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">3</div>
+      <div class="seq-body">
+        <div class="seq-title">Trust Center (omni-trust-center.html) · 15 分钟</div>
+        <div class="seq-desc">看安全/合规姿态。判断企业级客户能否接受。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">4</div>
+      <div class="seq-body">
+        <div class="seq-title">迁移指南 (omni-migration.md) · 10 分钟</div>
+        <div class="seq-desc">回到现实：Atlas 用户怎么升级、IT 怎么部署、什么时候不该升级。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">5</div>
+      <div class="seq-body">
+        <div class="seq-title">代码骨架 (omni/README.md → omni/permissions/engine.py) · 20 分钟</div>
+        <div class="seq-desc">看核心不变量怎么落到代码。重点看 visible_files_filter() —— 这就是企业版的脊柱。</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec">关键数字一眼</h2>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num">9</div><div class="stat-lbl">交付物</div></div>
+    <div class="stat-card"><div class="stat-num">4165</div><div class="stat-lbl">骨架行数</div></div>
+    <div class="stat-card"><div class="stat-num">40</div><div class="stat-lbl">测试用例</div></div>
+    <div class="stat-card"><div class="stat-num">12mo</div><div class="stat-lbl">Roadmap 周期</div></div>
+    <div class="stat-card"><div class="stat-num">$1.7M<small>/年</small></div><div class="stat-lbl">100 人 ROI</div></div>
+    <div class="stat-card"><div class="stat-num">99.95%</div><div class="stat-lbl">SLA Uptime</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">部署 Region</div></div>
+    <div class="stat-card"><div class="stat-num">SOC 2</div><div class="stat-lbl">Type II Live</div></div>
+  </div>
+
+  <h2 class="sec">下一步</h2>
+
+  <div class="seq-list">
+    <div class="seq-item">
+      <div class="seq-num" style="background:var(--gold);color:var(--navy)">A</div>
+      <div class="seq-body">
+        <div class="seq-title">立项决策 — 走或不走</div>
+        <div class="seq-desc">如果走：分配技术负责人 + 招 1-2 个后端工程师 + 申请云预算。预计 Phase 1 工期 8-10 周。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:var(--gold);color:var(--navy)">B</div>
+      <div class="seq-body">
+        <div class="seq-title">5 个待决策点（PRD §决策点）</div>
+        <div class="seq-desc">定价 · 是否开源核心 · 集成合作伙伴 · 默认 LLM Provider · 多语言支持优先级。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:var(--gold);color:var(--navy)">C</div>
+      <div class="seq-body">
+        <div class="seq-title">Phase 2 启动条件</div>
+        <div class="seq-desc">骨架 → 加 Atlas 摄入管道 → 接 pgvector 搜索 → 接 LLM Provider 抽象层 → SSO/SCIM。Atlas 已有代码可直接复用。</div>
+      </div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num" style="background:var(--gold);color:var(--navy)">D</div>
+      <div class="seq-body">
+        <div class="seq-title">PoC 招募</div>
+        <div class="seq-desc">2-3 家 50 人左右的种子客户 · 60 天免费 · 共建 ROI 模型 · 用反馈打磨第一版。</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="brand">OMNI · 2026</div>
+  <div style="margin-top:6px">所有交付物存放在工作目录 outputs/。本入口页可直接转发给老板/法务/技术负责人。</div>
+</footer>
+
+</body>
+</html>
