@@ -1,0 +1,62 @@
+# Omni Phase 1 — local dev stack
+#
+# Brings up Postgres+pgvector and the Omni API server. After `docker compose up`,
+# the API is at http://localhost:8000 and a fresh dev Org is seeded.
+#
+# Usage:
+#   docker compose up -d         # start
+#   docker compose logs -f api   # follow API logs
+#   docker compose down -v       # stop and wipe data
+#
+# Phase 2 will add: redis, celery worker, frontend, minio.
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: omni-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: omni
+      POSTGRES_PASSWORD: omni
+      POSTGRES_DB: omni
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - omni_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omni"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: omni-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://omni:omni@postgres:5432/omni
+      JWT_SECRET: dev-jwt-secret-change-me-32-chars-min
+      ENV: dev
+      LOG_LEVEL: INFO
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: >
+      bash -c "
+        alembic upgrade head &&
+        python -m omni.cli seed --org-name 'Acme Dev' --owner-email dev@acme.local || true &&
+        echo '----------- DEV TOKEN -----------' &&
+        python -m omni.cli mint-token --user-email dev@acme.local &&
+        echo '---------------------------------' &&
+        uvicorn omni.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+    volumes:
+      - ./:/app
+
+volumes:
+  omni_pg_data:
